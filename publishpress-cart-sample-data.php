@@ -32,6 +32,7 @@ final class PPCart_Sample_Data_Plugin
         add_action('admin_post_ppcart_sample_data_generate', array($this, 'generate'));
         add_action('admin_post_ppcart_sample_data_add_images', array($this, 'add_images'));
         add_action('admin_post_ppcart_sample_data_apply_store', array($this, 'apply_store_request'));
+        add_action('wp_enqueue_scripts', array($this, 'header_styles'));
         add_action('admin_post_ppcart_sample_data_apply_blocks', array($this, 'apply_blocks_request'));
         add_action('admin_post_ppcart_sample_data_remove_store', array($this, 'remove_store_request'));
         add_action('admin_post_ppcart_sample_data_remove', array($this, 'remove'));
@@ -133,6 +134,17 @@ final class PPCart_Sample_Data_Plugin
         }
         $this->apply_store();
         $this->redirect();
+    }
+
+    /**
+     * Styles for the block pages design's header logo mark and site name.
+     */
+    public function header_styles()
+    {
+        if ('blocks' !== $this->installed_design()) { return; }
+        wp_register_style('ppcart-sample-data-header', false, array(), '0.5.0');
+        wp_enqueue_style('ppcart-sample-data-header');
+        wp_add_inline_style('ppcart-sample-data-header', '.ppcart-logo-mark{flex:0 0 36px;width:36px;height:36px;margin:0;padding:0;border-radius:9px;background:var(--wp--preset--color--contrast);line-height:36px;text-align:center;font-weight:700}.ppcart-logo-mark a{display:block;color:var(--wp--preset--color--base);text-decoration:none}.ppcart-store-name{white-space:nowrap}.ppcart-store-name a{text-decoration:none}');
     }
 
     public function apply_blocks_request()
@@ -355,6 +367,7 @@ final class PPCart_Sample_Data_Plugin
             }
         }
         $this->create_nav($shop, $links, $account);
+        $this->create_header(get_stylesheet(), absint(get_option(self::NAV_OPTION)));
 
         if ($home) {
             update_option('show_on_front', 'page');
@@ -363,6 +376,41 @@ final class PPCart_Sample_Data_Plugin
         $this->set_flag('store');
         $this->set_value('design', 'blocks');
         flush_rewrite_rules(false);
+    }
+
+    /**
+     * Save a store header as a customization of the theme's header part:
+     * a logo mark, the site name and the shop menu, without the tagline.
+     * An existing customized header is left alone.
+     *
+     * @param string $theme Theme stylesheet.
+     * @param int    $nav   Navigation post ID, or 0 for the default menu.
+     */
+    private function create_header($theme, $nav)
+    {
+        if (! $theme || ! taxonomy_exists('wp_theme')) { return; }
+        $existing = get_posts(array('post_type' => 'wp_template_part', 'post_status' => 'any', 'name' => 'header', 'posts_per_page' => 1, 'fields' => 'ids', 'tax_query' => array(array('taxonomy' => 'wp_theme', 'field' => 'name', 'terms' => $theme)))); // phpcs:ignore WordPress.DB.SlowDBQuery
+        if ($existing) { return; }
+        $nav_attrs = array('overlay' => 'navigation-overlay', 'icon' => 'menu', 'overlayBackgroundColor' => 'base', 'overlayTextColor' => 'contrast', 'fontSize' => 'small', 'layout' => array('type' => 'flex', 'justifyContent' => 'right'), 'ariaLabel' => __('Shop menu', 'publishpress-cart-sample-data'));
+        if ($nav) { $nav_attrs = array('ref' => $nav) + $nav_attrs; }
+        $content = '<!-- wp:group {"metadata":{"name":"Store header"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--40)"><!-- wp:group {"align":"full","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignfull"><!-- wp:group {"metadata":{"name":"Logo and name"},"style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"metadata":{"name":"Logo mark"},"className":"ppcart-logo-mark"} -->
+<p class="ppcart-logo-mark"><a href="' . esc_url(home_url('/')) . '" aria-hidden="true" tabindex="-1">' . esc_html(function_exists('mb_substr') ? mb_substr(get_bloginfo('name'), 0, 1) : substr(get_bloginfo('name'), 0, 1)) . '</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:site-title {"level":0,"className":"ppcart-store-name","style":{"typography":{"fontWeight":"700"}},"fontSize":"medium"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:navigation ' . wp_json_encode($nav_attrs) . ' /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->';
+        $id = wp_insert_post(array('post_type' => 'wp_template_part', 'post_name' => 'header', 'post_title' => __('Header', 'publishpress-cart-sample-data'), 'post_status' => 'publish', 'post_content' => $content), true);
+        if (is_wp_error($id)) { return; }
+        wp_set_object_terms($id, $theme, 'wp_theme');
+        wp_set_object_terms($id, 'header', 'wp_template_part_area');
+        update_post_meta($id, self::META_KEY, '1');
     }
 
     /**
@@ -396,7 +444,7 @@ final class PPCart_Sample_Data_Plugin
     {
         $backup = get_option(self::STORE_OPTION);
         if (! is_array($backup)) { return; }
-        foreach (get_posts(array('post_type' => array('page', 'wp_navigation'), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => self::META_KEY, 'meta_value' => '1')) as $id) {
+        foreach (get_posts(array('post_type' => array('page', 'wp_navigation', 'wp_template_part'), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => self::META_KEY, 'meta_value' => '1')) as $id) {
             wp_delete_post($id, true);
         }
         foreach (array('blogname', 'blogdescription', 'show_on_front', 'page_on_front', 'page_for_posts') as $key) {

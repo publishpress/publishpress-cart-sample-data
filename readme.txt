@@ -31,9 +31,10 @@ A second store design, Install Block Pages Design, keeps the default WordPress t
 * a Home page (Ipsum's "Pages No Title" template) with a hero, benefits, three bestsellers with prices, category tiles, a Cart checkout block for the Free Starter Guide, and questions,
 * a Shop page with category buttons and a product Query Loop,
 * one page per product category under Shop, each with a filtered Query Loop,
-* a My account page and a Shop menu, which Ipsum's header shows.
+* a My account page and a Shop menu,
+* a simpler Ipsum header with a logo mark, the site name and the Shop menu (saved as a header customization, and skipped if the header is already customized).
 
-Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Block Pages Design restores the previous settings and deletes the pages and menu. Remove Sample Data also removes this design.
+Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Block Pages Design restores the previous settings and deletes the pages, menu and header customization. Remove Sample Data also removes this design.
 
 == Changelog ==
 
