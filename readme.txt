@@ -14,24 +14,22 @@ Install alongside PublishPress Cart, PublishPress Cart Pro, or Studiocart. Open 
 
 = Demo store design =
 
-The plugin includes a storefront theme, PublishPress Cart Demo Store, in its `themes` folder. It is a child theme of Ipsum, the WordPress default theme, so Ipsum must be installed. With PublishPress Cart (not Studiocart), Generate Sample Data offers to apply it, and existing sample data shows an Apply Demo Store Design button. Applying it:
+The plugin includes a storefront theme, PublishPress Cart Demo Store, in its `themes` folder. It is a child theme of Ipsum, the WordPress default theme, so Ipsum must be installed. The Sample Data screen installs the data and the design separately: Generate Sample Data creates only the data, and Install Demo Store Design (PublishPress Cart only, not Studiocart) applies the design. Installing the design:
 
 * switches to the PublishPress Cart Demo Store theme,
 * adds Home, Shop and My account pages (an existing published `shop` page or Cart account page is reused),
 * creates a Shop menu with the product categories,
-* sets the Home page as the front page.
+* sets the Home page as the front page,
+* optionally changes the site title to "PublishPress Cart" and the tagline to "Courses, templates and coaching for creators" (checked by default).
 
-Generate Sample Data also offers to change the site title to "PublishPress Cart" and the tagline to "Courses, templates and coaching for creators". With existing sample data, use the Rename Site to PublishPress Cart button. Both options are checked by default and can be turned off.
-
-The theme has a store header and footer, a home page with a hero, product grid, category tiles, membership highlight and questions, a Shop page, product category archives, and a single product template with the Cart checkout form. Remove Sample Data restores the previous theme, site title, tagline and front page settings, whichever were changed and deletes the generated pages and menu. The theme is only available while this plugin is active.
+The theme has a store header and footer, a home page with a hero, product grid, category tiles, membership highlight and questions, a Shop page, product category archives, and a single product template with the Cart checkout form. It shows Cart products, so it works best with the sample data. Remove Demo Store Design restores the previous theme, front page settings, and site title and tagline if they were changed, and deletes the generated pages and menu. Remove Sample Data leaves the design in place. The theme is only available while this plugin is active.
 
 == Changelog ==
 
 = 0.4.0 =
-* Add the PublishPress Cart Demo Store theme, a storefront child theme of Ipsum, and an option to apply it with the sample data.
+* Add the PublishPress Cart Demo Store theme, a storefront child theme of Ipsum, with its own Install and Remove Demo Store Design buttons.
 * Give generated products descriptions, excerpts, a shop order and fitting categories: Courses, Digital Downloads, and Coaching & Membership.
-* Add an option to rename the site to PublishPress Cart with a store tagline.
-* Restore the previous theme, site title, tagline and front page settings when sample data is removed.
+* Add an option to rename the site to PublishPress Cart with a store tagline when installing the design.
 
 
 = 0.3.3 =
