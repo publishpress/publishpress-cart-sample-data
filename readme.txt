@@ -3,7 +3,7 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
@@ -24,7 +24,22 @@ The plugin includes a storefront theme, PublishPress Cart Demo Store, in its `th
 
 The theme has a store header and footer, a home page with a hero, product grid, category tiles, membership highlight and questions, a Shop page, product category archives, and a single product template with the Cart checkout form. It shows Cart products, so it works best with the sample data. Remove Demo Store Design restores the previous theme, front page settings, and site title and tagline if they were changed, and deletes the generated pages and menu. Remove Sample Data leaves the design in place. The theme is only available while this plugin is active.
 
+= Block pages design =
+
+A second store design, Install Block Pages Design, keeps the default WordPress theme (Ipsum) and its own templates instead of adding new ones. The store is built from ordinary pages made of core blocks:
+
+* a Home page (Ipsum's "Pages No Title" template) with a hero, benefits, three bestsellers with prices, category tiles, a Cart checkout block for the Free Starter Guide, and questions,
+* a Shop page with category buttons and a product Query Loop,
+* one page per product category under Shop, each with a filtered Query Loop,
+* a My account page and a Shop menu,
+* a simpler Ipsum header with a logo mark, the site name and the Shop menu (saved as a header customization, and skipped if the header is already customized).
+
+Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Block Pages Design restores the previous settings and deletes the pages, menu and header customization. Remove Sample Data also removes this design.
+
 == Changelog ==
+
+= 0.5.0 =
+* Added a second store design, Block pages, that keeps the default theme and builds the store from block pages. Choose it or the Demo Store theme on the Sample Data screen.
 
 = 0.4.0 =
 * Add the PublishPress Cart Demo Store theme, a storefront child theme of Ipsum, with its own Install and Remove Demo Store Design buttons.
