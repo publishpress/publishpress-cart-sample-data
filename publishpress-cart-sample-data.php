@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PublishPress Cart Sample Data
  * Description: Creates removable demo products, images, orders, subscriptions, and catalog records for PublishPress Cart or Studiocart.
- * Version: 0.3.3
+ * Version: 0.4.0
  * Author: PublishPress
  * Author URI: https://publishpress.com/
  * License: GPL-2.0-or-later
@@ -16,13 +16,21 @@ defined('ABSPATH') || exit;
 final class PPCart_Sample_Data_Plugin
 {
     const META_KEY = '_ppcart_sample_data';
+    const THEME = 'ppcart-demo-store';
+    const STORE_OPTION = 'ppcart_sample_data_store_backup';
+    const NAV_OPTION = 'ppcart_demo_store_navigation_id';
+    const SITE_NAME = 'PublishPress Cart';
 
     public function __construct()
     {
+        // The demo store theme ships in this plugin's themes folder.
+        register_theme_directory(__DIR__ . '/themes');
         // Register after either cart has added its parent menu.
         add_action('admin_menu', array($this, 'register_page'), 100);
         add_action('admin_post_ppcart_sample_data_generate', array($this, 'generate'));
         add_action('admin_post_ppcart_sample_data_add_images', array($this, 'add_images'));
+        add_action('admin_post_ppcart_sample_data_apply_store', array($this, 'apply_store_request'));
+        add_action('admin_post_ppcart_sample_data_rename_site', array($this, 'rename_site_request'));
         add_action('admin_post_ppcart_sample_data_remove', array($this, 'remove'));
     }
 
@@ -46,8 +54,18 @@ final class PPCart_Sample_Data_Plugin
                 <p><?php esc_html_e('Some generated products do not have images yet. Add their images without removing existing orders or subscriptions.', 'publishpress-cart-sample-data'); ?></p>
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_add_images" /><?php wp_nonce_field('ppcart_sample_data_add_images'); submit_button(__('Add Product Images', 'publishpress-cart-sample-data'), 'secondary', 'submit', false); ?></form>
             <?php endif; ?>
+            <?php if (! $this->is_studiocart() && ! $this->site_renamed()) : ?>
+                <p><?php echo esc_html(sprintf(__('Change the site title to “%1$s” and the tagline to “%2$s”. Removing sample data restores the current title and tagline.', 'publishpress-cart-sample-data'), self::SITE_NAME, $this->site_tagline())); ?></p>
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_rename_site" /><?php wp_nonce_field('ppcart_sample_data_rename_site'); submit_button(__('Rename Site to PublishPress Cart', 'publishpress-cart-sample-data'), 'secondary', 'submit', false); ?></form>
+            <?php endif; ?>
+            <?php if ($this->store_available() && ! $this->store_applied()) : ?>
+                <p><?php esc_html_e('Apply the demo store design to make the front end look like a real shop: it switches to the PublishPress Cart Demo Store theme, and adds Home, Shop and account pages and a shop menu.', 'publishpress-cart-sample-data'); ?></p>
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_apply_store" /><?php wp_nonce_field('ppcart_sample_data_apply_store'); submit_button(__('Apply Demo Store Design', 'publishpress-cart-sample-data'), 'secondary', 'submit', false); ?></form>
+            <?php elseif ($this->store_applied()) : ?>
+                <p><?php esc_html_e('The demo store design is active. Removing sample data also restores your previous theme and home page settings.', 'publishpress-cart-sample-data'); ?> <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('View the store', 'publishpress-cart-sample-data'); ?></a></p>
+            <?php endif; ?>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_remove" /><?php wp_nonce_field('ppcart_sample_data_remove'); submit_button(__('Remove Sample Data', 'publishpress-cart-sample-data'), 'delete', 'submit', false); ?></form>
-        <?php else : ?><p><?php echo esc_html(sprintf(__('Creates six products with images, 180 orders across the past year, 36 subscriptions, categories, and tags for %s. Premium catalog records are added when their post types are available. The included PublishPress Cart tax CSV is for manual import. No payment gateway, email, webhook, or integration is contacted.', 'publishpress-cart-sample-data'), $this->is_studiocart() ? 'Studiocart' : 'PublishPress Cart')); ?></p><form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_generate" /><?php wp_nonce_field('ppcart_sample_data_generate'); submit_button(__('Generate Sample Data', 'publishpress-cart-sample-data'), 'primary', 'submit', false); ?></form><?php endif; ?></div><?php
+        <?php else : ?><p><?php echo esc_html(sprintf(__('Creates six products with images, 180 orders across the past year, 36 subscriptions, categories, and tags for %s. Premium catalog records are added when their post types are available. The included PublishPress Cart tax CSV is for manual import. No payment gateway, email, webhook, or integration is contacted.', 'publishpress-cart-sample-data'), $this->is_studiocart() ? 'Studiocart' : 'PublishPress Cart')); ?></p><form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_generate" /><?php if (! $this->is_studiocart()) : ?><p><label><input type="checkbox" name="ppcart_rename_site" value="1" checked="checked" /> <?php echo esc_html(sprintf(__('Change the site title to “%1$s” and the tagline to “%2$s”. Removing sample data restores the current title and tagline.', 'publishpress-cart-sample-data'), self::SITE_NAME, $this->site_tagline())); ?></label></p><?php endif; ?><?php if ($this->store_available()) : ?><p><label><input type="checkbox" name="ppcart_apply_store" value="1" checked="checked" /> <?php esc_html_e('Also apply the demo store design (theme, Home and Shop pages, shop menu). Removing sample data restores your current theme and settings.', 'publishpress-cart-sample-data'); ?></label></p><?php endif; ?><?php wp_nonce_field('ppcart_sample_data_generate'); submit_button(__('Generate Sample Data', 'publishpress-cart-sample-data'), 'primary', 'submit', false); ?></form><?php endif; ?></div><?php
     }
 
     public function add_images()
@@ -77,12 +95,182 @@ final class PPCart_Sample_Data_Plugin
         for ($i = 0; $i < 180; $i++) { $orders[] = $this->order($i % 5 === 0 ? $products[1] : $products[$i % count($products)], $i, $now - DAY_IN_SECONDS * (364 - (($i * 17) % 365))); }
         $this->subscriptions($orders, $products[1][0]); $this->pro_records($products, $orders);
         if (! $this->is_studiocart()) { do_action('ppcart_sample_data_generate_affiliate_payments', $orders); }
+        if (! empty($_POST['ppcart_rename_site']) && ! $this->is_studiocart()) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in authorize().
+            $this->rename_site();
+        }
+        if (! empty($_POST['ppcart_apply_store']) && $this->store_available()) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in authorize().
+            $this->apply_store();
+        }
         $this->redirect();
+    }
+
+    public function apply_store_request()
+    {
+        $this->authorize('ppcart_sample_data_apply_store');
+        if (! $this->store_available()) { wp_die(esc_html__('The demo store design needs PublishPress Cart and the Ipsum theme.', 'publishpress-cart-sample-data')); }
+        $this->apply_store();
+        $this->redirect();
+    }
+
+    /**
+     * Whether the demo store theme and its Ipsum parent are installed.
+     */
+    private function store_available()
+    {
+        if ($this->is_studiocart() || ! $this->cart_is_available()) { return false; }
+        $theme = wp_get_theme(self::THEME);
+        if (! $theme->exists()) {
+            // The cached theme roots predate this plugin's theme folder.
+            wp_clean_themes_cache();
+            $theme = wp_get_theme(self::THEME);
+        }
+        return $theme->exists() && ! $theme->errors();
+    }
+
+    private function store_applied()
+    {
+        $backup = get_option(self::STORE_OPTION);
+        return is_array($backup) && ! empty($backup['store']);
+    }
+
+    private function site_renamed()
+    {
+        $backup = get_option(self::STORE_OPTION);
+        return is_array($backup) && ! empty($backup['renamed']);
+    }
+
+    /**
+     * Save the settings that the store design and site rename change, once,
+     * so Remove Sample Data can put them back.
+     */
+    private function backup_settings()
+    {
+        if (is_array(get_option(self::STORE_OPTION))) { return; }
+        update_option(self::STORE_OPTION, array(
+            'stylesheet' => get_stylesheet(),
+            'blogname' => get_option('blogname'),
+            'blogdescription' => get_option('blogdescription'),
+            'show_on_front' => get_option('show_on_front'),
+            'page_on_front' => (int) get_option('page_on_front'),
+            'page_for_posts' => (int) get_option('page_for_posts'),
+            'myaccount_page_id' => get_option('_ppcart_myaccount_page_id', ''),
+        ), false);
+    }
+
+    private function set_flag($flag)
+    {
+        $backup = get_option(self::STORE_OPTION);
+        $backup[$flag] = 1;
+        update_option(self::STORE_OPTION, $backup, false);
+    }
+
+    /**
+     * The tagline used with the PublishPress Cart site title.
+     */
+    private function site_tagline()
+    {
+        return __('Courses, templates and coaching for creators', 'publishpress-cart-sample-data');
+    }
+
+    public function rename_site_request()
+    {
+        $this->authorize('ppcart_sample_data_rename_site');
+        if ($this->is_studiocart()) { wp_die(esc_html__('Renaming the site is only offered with PublishPress Cart.', 'publishpress-cart-sample-data')); }
+        $this->rename_site();
+        $this->redirect();
+    }
+
+    /**
+     * Set the site title to "PublishPress Cart" and a store tagline.
+     */
+    private function rename_site()
+    {
+        $this->backup_settings();
+        update_option('blogname', self::SITE_NAME);
+        update_option('blogdescription', $this->site_tagline());
+        $this->set_flag('renamed');
+    }
+
+    /**
+     * Switch to the demo store theme and build its pages and menu.
+     * The settings it changes are saved first so Remove Sample Data can put them back.
+     */
+    private function apply_store()
+    {
+        $this->backup_settings();
+
+        $home = $this->store_page(__('Home', 'publishpress-cart-sample-data'), 'store-home', '');
+        $shop = $this->store_page(__('Shop', 'publishpress-cart-sample-data'), 'shop', '');
+        $account = absint(get_option('_ppcart_myaccount_page_id'));
+        if (! $account || 'publish' !== get_post_status($account)) {
+            $account = $this->store_page(__('My account', 'publishpress-cart-sample-data'), 'my-account', "<!-- wp:shortcode -->\n[ppcart_account]\n<!-- /wp:shortcode -->");
+            if ($account) { update_option('_ppcart_myaccount_page_id', $account); }
+        }
+
+        $nav = absint(get_option(self::NAV_OPTION));
+        if (! $nav || 'wp_navigation' !== get_post_type($nav)) {
+            $links = $shop ? '<!-- wp:navigation-link {"label":"' . esc_attr__('Shop all', 'publishpress-cart-sample-data') . '","type":"page","id":' . $shop . ',"url":"' . esc_url(get_permalink($shop)) . '","kind":"post-type"} /-->' : '';
+            $categories = get_terms(array('taxonomy' => $this->type('product_cat'), 'hide_empty' => false, 'orderby' => 'term_id'));
+            foreach (is_array($categories) ? $categories : array() as $term) {
+                $links .= '<!-- wp:navigation-link {"label":"' . esc_attr($term->name) . '","type":"' . esc_attr($term->taxonomy) . '","id":' . (int) $term->term_id . ',"url":"' . esc_url(get_term_link($term)) . '","kind":"taxonomy"} /-->';
+            }
+            if ($account) {
+                $links .= '<!-- wp:navigation-link {"label":"' . esc_attr__('My account', 'publishpress-cart-sample-data') . '","type":"page","id":' . $account . ',"url":"' . esc_url(get_permalink($account)) . '","kind":"post-type","className":"ppcart-nav-account"} /-->';
+            }
+            $nav = wp_insert_post(array('post_title' => __('Shop menu', 'publishpress-cart-sample-data'), 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_content' => $links), true);
+            if (! is_wp_error($nav)) {
+                update_post_meta($nav, self::META_KEY, '1');
+                update_option(self::NAV_OPTION, $nav);
+            }
+        }
+
+        if ($home) {
+            update_option('show_on_front', 'page');
+            update_option('page_on_front', $home);
+        }
+        if (get_stylesheet() !== self::THEME) { switch_theme(self::THEME); }
+        $this->set_flag('store');
+        flush_rewrite_rules(false);
+    }
+
+    /**
+     * Find a published page by slug, or create one tagged as sample data.
+     */
+    private function store_page($title, $slug, $content)
+    {
+        $page = get_page_by_path($slug);
+        if ($page instanceof WP_Post && 'publish' === $page->post_status) { return (int) $page->ID; }
+        $id = wp_insert_post(array('post_title' => $title, 'post_name' => $slug, 'post_type' => 'page', 'post_status' => 'publish', 'post_content' => $content), true);
+        if (is_wp_error($id)) { return 0; }
+        update_post_meta($id, self::META_KEY, '1');
+        return (int) $id;
+    }
+
+    /**
+     * Put back the theme and settings saved by backup_settings() and delete the generated pages and menu.
+     */
+    private function restore_store()
+    {
+        $backup = get_option(self::STORE_OPTION);
+        if (! is_array($backup)) { return; }
+        foreach (get_posts(array('post_type' => array('page', 'wp_navigation'), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => self::META_KEY, 'meta_value' => '1')) as $id) {
+            wp_delete_post($id, true);
+        }
+        foreach (array('blogname', 'blogdescription', 'show_on_front', 'page_on_front', 'page_for_posts') as $key) {
+            if (isset($backup[$key])) { update_option($key, $backup[$key]); }
+        }
+        if (array_key_exists('myaccount_page_id', $backup)) { update_option('_ppcart_myaccount_page_id', $backup['myaccount_page_id']); }
+        if (get_stylesheet() === self::THEME && ! empty($backup['stylesheet']) && wp_get_theme($backup['stylesheet'])->exists()) {
+            switch_theme($backup['stylesheet']);
+        }
+        delete_option(self::NAV_OPTION);
+        delete_option(self::STORE_OPTION);
     }
 
     public function remove()
     {
         $this->authorize('ppcart_sample_data_remove');
+        $this->restore_store();
         $this->delete_generated_images();
         foreach (get_posts(array('post_type' => $this->record_types(), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => self::META_KEY, 'meta_value' => '1')) as $id) {
             if (get_post_type($id) === $this->type('order')) { $this->remove_download_access($id); }
@@ -95,30 +283,85 @@ final class PPCart_Sample_Data_Plugin
     private function products()
     {
         $products = array();
+        // Create categories first so they keep this order (by term ID) in menus and tiles.
+        foreach ($this->category_descriptions() as $name => $description) {
+            if (! get_term_by('slug', sanitize_title($name), $this->type('product_cat'))) {
+                wp_insert_term($name, $this->type('product_cat'), array('slug' => sanitize_title($name), 'description' => $description));
+            }
+        }
         foreach ($this->catalog() as $index => $data) {
-            $id = wp_insert_post(array('post_title' => $data[0], 'post_type' => $this->type('product'), 'post_status' => 'publish'), true);
+            $id = wp_insert_post(array('post_title' => $data[0], 'post_type' => $this->type('product'), 'post_status' => 'publish', 'post_excerpt' => $data[7], 'post_content' => $this->product_content($data), 'menu_order' => $data[6]), true);
             if (is_wp_error($id)) { continue; }
             $plan = array('option_id' => sanitize_title($data[0]) . '-standard', 'option_name' => $data[0], 'product_type' => $index === 1 ? 'recurring' : ($data[1] ? '' : 'free'), 'price' => (string) $data[1], 'interval' => 'month', 'frequency' => 1, 'installments' => 0);
             update_post_meta($id, $this->meta('pay_options'), array($plan)); update_post_meta($id, self::META_KEY, '1'); $products[] = array($id, $data[0], $data[1], $plan);
             $image = $this->product_image($id, $data[2], $data[3]);
             if (is_wp_error($image)) { return $image; }
             $this->product_download($id, $index);
-            wp_set_object_terms($id, $index % 2 ? 'Courses' : 'Digital Downloads', $this->type('product_cat'), false);
-            wp_set_object_terms($id, $index % 2 ? 'membership' : 'templates', $this->type('product_tag'), false);
+            wp_set_object_terms($id, sanitize_title($data[4]), $this->type('product_cat'), false);
+            wp_set_object_terms($id, $data[5], $this->type('product_tag'), false);
         }
         return $products;
     }
 
+    /**
+     * Products: title, price, image, image alt, category, tag, shop order, excerpt, description paragraphs, included items.
+     */
     private function catalog()
     {
         return array(
-            array('Creator Course', 149, 'creator-course.jpg', 'Course lessons on a laptop in a home studio'),
-            array('Monthly Membership', 29, 'monthly-membership.jpg', 'Creative professionals working together'),
-            array('Coaching Package', 499, 'coaching-package.jpg', 'One-on-one coaching conversation'),
-            array('Template Bundle', 39, 'template-bundle.jpg', 'Collection of planning and design templates'),
-            array('Live Workshop', 79, 'live-workshop.jpg', 'Group taking part in a live workshop'),
-            array('Free Starter Guide', 0, 'free-starter-guide.jpg', 'Open starter guide on a desk'),
+            array('Creator Course', 149, 'creator-course.jpg', 'Course lessons on a laptop in a home studio', 'Courses', 'course', 1,
+                'Plan, make and launch your first digital product in six self-paced video modules.',
+                array('The Creator Course takes you from a rough idea to a product people can buy. Each module ends with a short exercise, so by the last lesson you have a finished offer, a sales page outline and a launch plan.', 'Watch the lessons on any device and keep the downloadable workbook beside you as you go.'),
+                array('Six video modules, about four hours in total', 'Downloadable course workbook', 'Lifetime access to lesson updates')),
+            array('Monthly Membership', 29, 'monthly-membership.jpg', 'Creative professionals working together', 'Coaching & Membership', 'membership', 3,
+                'New templates every month, live Q&A sessions and a community of working creators.',
+                array('The membership is for creators who want steady progress and company along the way. Every month brings a new template pack and a live question-and-answer session, and you can watch every past session in the replay library.', 'Pause or cancel at any time from your account.'),
+                array('A new template pack each month', 'Monthly live Q&A with replays', 'Member community and discussion threads')),
+            array('Coaching Package', 499, 'coaching-package.jpg', 'One-on-one coaching conversation', 'Coaching & Membership', 'coaching', 5,
+                'Four one-on-one video sessions to plan, build and launch with an experienced coach.',
+                array('Work through your plans with a coach who has launched many digital products. Together you set a clear goal, review your work between sessions and solve the problems that are slowing you down.', 'Book each session at a time that suits you after checkout.'),
+                array('Four 60-minute video calls', 'Written notes after every session', 'Email support between calls')),
+            array('Template Bundle', 39, 'template-bundle.jpg', 'Collection of planning and design templates', 'Digital Downloads', 'templates', 2,
+                'Planners, calendars and layouts that make your next project quicker to plan and ship.',
+                array('A ready-made set of planning templates for creators: a content calendar, launch checklist, product roadmap and page layouts. Copy them into your favourite tools and fill in the blanks.', 'Download once and use them on as many of your own projects as you like.'),
+                array('Content calendar spreadsheet', 'Launch and project checklists', 'Page and product layout sketches')),
+            array('Live Workshop', 79, 'live-workshop.jpg', 'Group taking part in a live workshop', 'Courses', 'workshop', 4,
+                'A two-hour hands-on session where you build your next offer with a small group.',
+                array('Join a small group for a practical, live workshop. We plan an offer together, test the idea with the group and leave with clear next steps.', 'Can’t make it live? Every seat includes the recording and the workshop checklist.'),
+                array('Two-hour live session on video', 'Workshop checklist download', 'Recording sent after the session')),
+            array('Free Starter Guide', 0, 'free-starter-guide.jpg', 'Open starter guide on a desk', 'Digital Downloads', 'free', 6,
+                'A short, practical guide to planning your first digital product. Free to download.',
+                array('New to selling online? This short guide walks you through choosing a product idea, pricing it and getting it ready to sell, in an afternoon.', 'Enter your email at checkout and the guide is yours straight away.'),
+                array('Step-by-step planning guide', 'Simple pricing worksheet', 'Instant download')),
         );
+    }
+
+    /**
+     * Short descriptions for generated product categories.
+     */
+    private function category_descriptions()
+    {
+        return array(
+            'Courses' => 'Self-paced courses and live workshops that teach practical creator skills.',
+            'Digital Downloads' => 'Templates, planners and guides you can download and use right away.',
+            'Coaching & Membership' => 'Ongoing support: one-on-one coaching and a monthly creator membership.',
+        );
+    }
+
+    /**
+     * Product description as block markup.
+     */
+    private function product_content($data)
+    {
+        $html = '';
+        foreach ($data[8] as $paragraph) {
+            $html .= "<!-- wp:paragraph -->\n<p>" . esc_html($paragraph) . "</p>\n<!-- /wp:paragraph -->\n\n";
+        }
+        $html .= "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . esc_html__('What’s included', 'publishpress-cart-sample-data') . "</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\">";
+        foreach ($data[9] as $item) {
+            $html .= "<!-- wp:list-item -->\n<li>" . esc_html($item) . "</li>\n<!-- /wp:list-item -->";
+        }
+        return $html . "</ul>\n<!-- /wp:list -->";
     }
 
     private function products_missing_images()

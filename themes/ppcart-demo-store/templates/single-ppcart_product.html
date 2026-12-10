@@ -1,0 +1,65 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Product"},"style":{"spacing":{"margin":{"top":"0"},"blockGap":"0"}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0"><!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained","wideSize":"1240px"}} -->
+<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><!-- wp:pattern {"slug":"ppcart-demo-store/product-breadcrumbs"} /-->
+
+<!-- wp:columns {"className":"ppcart-product-layout","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60","top":"var:preset|spacing|50"},"margin":{"top":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns ppcart-product-layout" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:column {"width":"56%","className":"ppcart-product-main"} -->
+<div class="wp-block-column ppcart-product-main" style="flex-basis:56%"><!-- wp:post-featured-image {"aspectRatio":"1","style":{"border":{"radius":"24px"}}} /-->
+
+<!-- wp:heading {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size" style="margin-top:var(--wp--preset--spacing--60)">About this product</h2>
+<!-- /wp:heading -->
+
+<!-- wp:post-content {"layout":{"type":"default"}} /--></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"44%","className":"ppcart-product-side"} -->
+<div class="wp-block-column ppcart-product-side" style="flex-basis:44%"><!-- wp:group {"className":"ppcart-product-buybox","style":{"border":{"radius":"24px","width":"1px","color":"var:preset|color|accent-6"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"backgroundColor":"base","layout":{"type":"default"}} -->
+<div class="wp-block-group ppcart-product-buybox has-border-color has-base-background-color has-background" style="border-color:var(--wp--preset--color--accent-6);border-width:1px;border-radius:24px;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)"><!-- wp:post-terms {"term":"ppcart_product_cat"} /-->
+
+<!-- wp:post-title {"level":1,"className":"ppcart-product-header-title","style":{"spacing":{"margin":{"top":"var:preset|spacing|20","bottom":"0"}},"typography":{"fontSize":"clamp(2rem, 1.6rem + 1.6vw, 2.75rem)"}}} /-->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"ppcart-product-price","metadata":{"bindings":{"content":{"source":"ppcart-demo-store/product","args":{"key":"price"}}}},"style":{"typography":{"fontSize":"2rem","lineHeight":"1"}},"textColor":"accent-1"} -->
+<p class="ppcart-product-price has-accent-1-color has-text-color" style="font-size:2rem;line-height:1"></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"ppcart-demo-store/product","args":{"key":"price_note"}}}},"style":{"typography":{"fontSize":"0.875rem"},"color":{"text":"#1f2a29b3"}}} -->
+<p class="has-text-color" style="color:#1f2a29b3;font-size:0.875rem"></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:post-excerpt {"style":{"typography":{"lineHeight":"1.6"}}} /-->
+
+<!-- wp:separator {"style":{"spacing":{"margin":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}}} -->
+<hr class="wp-block-separator has-alpha-channel-opacity" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--30)"/>
+<!-- /wp:separator -->
+
+<!-- wp:publishpress-cart/checkout-form {"styleSettings":{"density":"compact"}} /-->
+
+<!-- wp:list {"className":"ppcart-check-list","style":{"typography":{"fontSize":"0.875rem"},"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
+<ul style="margin-top:var(--wp--preset--spacing--40);font-size:0.875rem" class="wp-block-list ppcart-check-list"><!-- wp:list-item -->
+<li>Instant access after checkout</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Secure, encrypted payment</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Find your purchase anytime in your account</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"ppcart-demo-store/related-products"} /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
