@@ -1,0 +1,17 @@
+<?php
+/**
+ * Title: Product category grid
+ * Slug: ppcart-demo-store/product-grid-archive
+ * Categories: ppcart-demo-store, query
+ * Inserter: no
+ *
+ * @package ppcart-demo-store
+ */
+
+defined('ABSPATH') || exit;
+?>
+<!-- wp:group {"metadata":{"name":"Products"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained","wideSize":"1240px"}} -->
+<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide"><?php echo ppcart_demo_store_product_grid(array('per_page' => 12, 'columns' => 3, 'inherit' => true, 'class' => 'ppcart-archive', 'paginate' => true)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup. ?></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

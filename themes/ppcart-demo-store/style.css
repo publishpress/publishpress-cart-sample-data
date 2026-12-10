@@ -1,0 +1,270 @@
+/*
+Theme Name: PublishPress Cart Demo Store
+Description: A storefront child theme of Ipsum for PublishPress Cart demo and sandbox sites. Adds a shop header and footer, a store home page, product grid, category and single product templates that use PublishPress Cart products and checkout.
+Author: PublishPress
+Author URI: https://publishpress.com/
+Template: ipsum
+Version: 1.0.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ppcart-demo-store
+*/
+
+/* Announcement bar */
+.ppcart-store-announcement a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Header */
+.ppcart-store-header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	/* Solid, not backdrop-filter: a filter would trap the fixed mobile menu overlay inside the header. */
+	background-color: var(--wp--preset--color--base);
+}
+.admin-bar .ppcart-store-header {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+@media (max-width: 600px) {
+	.admin-bar .ppcart-store-header {
+		top: 0;
+	}
+}
+.ppcart-store-header .wp-block-site-title a {
+	text-decoration: none;
+}
+.ppcart-store-brand-mark {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 36px;
+	block-size: 36px;
+	border-radius: 10px;
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--manrope);
+	font-weight: 800;
+	font-size: 18px;
+	line-height: 1;
+}
+.ppcart-store-account a {
+	text-decoration: none;
+	font-weight: 600;
+}
+.ppcart-store-account a:hover {
+	text-decoration: underline;
+}
+@media (max-width: 781px) {
+	.ppcart-store-header-actions .ppcart-store-account {
+		display: none;
+	}
+}
+
+/* Product cards */
+.ppcart-product-grid .wp-block-post-template {
+	gap: var(--wp--preset--spacing--40);
+}
+.ppcart-product-card {
+	height: 100%;
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.ppcart-product-card:hover,
+.ppcart-product-card:focus-within {
+	box-shadow: 0 14px 34px rgba(20, 32, 31, 0.12);
+	transform: translateY(-2px);
+}
+.ppcart-product-card .wp-block-post-featured-image {
+	margin: 0;
+	overflow: hidden;
+}
+.ppcart-product-card .wp-block-post-featured-image img {
+	transition: transform 0.35s ease;
+}
+.ppcart-product-card:hover .wp-block-post-featured-image img {
+	transform: scale(1.03);
+}
+.ppcart-product-card .wp-block-post-title a {
+	text-decoration: none;
+}
+.ppcart-product-card .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.ppcart-product-card {
+	position: relative;
+}
+.ppcart-product-card .wp-block-post-terms a {
+	position: relative;
+	z-index: 1;
+	text-decoration: none;
+}
+.ppcart-product-card .ppcart-product-card-footer {
+	margin-top: auto;
+}
+.ppcart-product-price {
+	font-family: var(--wp--preset--font-family--manrope);
+	font-weight: 700;
+}
+.ppcart-product-card .wp-block-read-more {
+	position: relative;
+	z-index: 1;
+	text-decoration: none;
+}
+
+/* Category pills */
+.ppcart-category-pills a {
+	display: inline-block;
+	padding: 6px 16px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: 999px;
+	text-decoration: none;
+	font-family: var(--wp--preset--font-family--manrope);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	background: var(--wp--preset--color--base);
+}
+.ppcart-category-pills a:hover,
+.ppcart-category-pills a[aria-current="page"] {
+	background: var(--wp--preset--color--accent-1);
+	border-color: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+}
+
+/* Category tiles */
+.ppcart-category-tile {
+	position: relative;
+	overflow: hidden;
+}
+.ppcart-category-tile .wp-block-cover__image-background {
+	transition: transform 0.4s ease;
+}
+.ppcart-category-tile:hover .wp-block-cover__image-background {
+	transform: scale(1.04);
+}
+.ppcart-category-tile h3 a {
+	text-decoration: none;
+	color: inherit;
+}
+.ppcart-category-tile h3 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/* Benefits */
+.ppcart-benefit-icon {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 44px;
+	block-size: 44px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--accent-4);
+	color: var(--wp--preset--color--accent-1);
+	font-weight: 800;
+	font-family: var(--wp--preset--font-family--manrope);
+}
+
+/* Hero floating price card */
+.ppcart-hero-media {
+	position: relative;
+}
+.ppcart-hero-badge {
+	position: absolute;
+	left: -24px;
+	bottom: 32px;
+	box-shadow: 0 14px 34px rgba(20, 32, 31, 0.16);
+}
+@media (max-width: 781px) {
+	.ppcart-hero-badge {
+		left: 12px;
+		bottom: 12px;
+	}
+}
+
+/* Single product */
+@media (min-width: 782px) {
+	.ppcart-product-buybox {
+		position: sticky;
+		top: 120px;
+	}
+}
+.ppcart-product-buybox .publishpress-cart-checkout,
+.ppcart-product-buybox .wp-block-publishpress-cart-checkout-form {
+	margin-top: 0;
+}
+.ppcart-breadcrumbs a {
+	text-decoration: none;
+}
+.ppcart-breadcrumbs a:hover {
+	text-decoration: underline;
+}
+.ppcart-check-list {
+	list-style: none !important;
+	padding-inline-start: 0 !important;
+}
+.ppcart-check-list li {
+	padding-inline-start: 1.6em;
+	position: relative;
+}
+.ppcart-check-list li::before {
+	content: "✓";
+	position: absolute;
+	inset-inline-start: 0;
+	color: var(--wp--preset--color--accent-1);
+	font-weight: 800;
+}
+
+/* Footer */
+.ppcart-store-footer a {
+	text-decoration: none;
+}
+.ppcart-store-footer a:hover {
+	text-decoration: underline;
+}
+.ppcart-store-footer .wp-block-list {
+	list-style: none;
+	padding-inline-start: 0;
+}
+.ppcart-store-footer .wp-block-list li::marker {
+	content: none;
+}
+
+/* The shop menu carries an account link for the mobile overlay only. */
+@media (min-width: 782px) {
+	.ppcart-store-header .ppcart-nav-account {
+		display: none;
+	}
+}
+.ppcart-store-header .wp-block-button__link {
+	white-space: nowrap;
+}
+@media (max-width: 600px) {
+	/* Small screens: brand on the left, menu button on the right. */
+	.ppcart-store-header .ppcart-store-header-actions {
+		display: none;
+	}
+}
+@media (max-width: 781px) {
+	/* Small screens: image, then title, price and checkout, then the description. */
+	.ppcart-product-layout {
+		flex-direction: column;
+	}
+	.ppcart-product-layout .ppcart-product-main {
+		display: contents;
+	}
+	.ppcart-product-layout .ppcart-product-main > * {
+		order: 3;
+		width: 100%;
+		margin-block-start: 0;
+	}
+	.ppcart-product-layout .ppcart-product-main > .wp-block-post-featured-image {
+		order: 1;
+	}
+	.ppcart-product-layout .ppcart-product-side {
+		order: 2;
+	}
+}

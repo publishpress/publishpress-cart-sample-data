@@ -3,7 +3,7 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.3
+Stable tag: 0.4.0
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
@@ -12,7 +12,25 @@ Create removable sample data for PublishPress Cart and Studiocart development an
 
 Install alongside PublishPress Cart, PublishPress Cart Pro, or Studiocart. Open the active cart's Sample Data menu and click Generate Sample Data. This creates six products with distinct featured images, 180 orders dated across the previous year, 36 recurring subscriptions, categories, and tags. Product images are copied to the Media Library and removed with the sample data. If you generated products with an older version, click Add Product Images on the Sample Data screen to add images without removing orders or subscriptions. Existing featured images are preserved. Four products include real downloadable files: a workbook, a content calendar, a workshop checklist, and a starter guide. Paid generated orders for those products receive download access when the cart's download table is available. These bundled demo files are public assets served through each cart's download redirect. PublishPress Cart Pro also receives a global coupon and catalog records for a collection, post-checkout offer, and subscription upgrade path. Studiocart receives collection and post-checkout offer records when those post types are registered. The bundled `sample-data/sample_ppcart_tax_rates.csv` is a PublishPress Cart reference file for manual import; this release does not import tax rates or create affiliate records. Premium catalog records are demonstration placeholders, not fully configured checkout flows. Use Remove Sample Data to delete tagged records and their download access rows.
 
+= Demo store design =
+
+The plugin includes a storefront theme, PublishPress Cart Demo Store, in its `themes` folder. It is a child theme of Ipsum, the WordPress default theme, so Ipsum must be installed. The Sample Data screen installs the data and the design separately: Generate Sample Data creates only the data, and Install Demo Store Design (PublishPress Cart only, not Studiocart) applies the design. Installing the design:
+
+* switches to the PublishPress Cart Demo Store theme,
+* adds Home, Shop and My account pages (an existing published `shop` page or Cart account page is reused),
+* creates a Shop menu with the product categories,
+* sets the Home page as the front page,
+* optionally changes the site title to "PublishPress Cart" and the tagline to "Courses, templates and coaching for creators" (checked by default).
+
+The theme has a store header and footer, a home page with a hero, product grid, category tiles, membership highlight and questions, a Shop page, product category archives, and a single product template with the Cart checkout form. It shows Cart products, so it works best with the sample data. Remove Demo Store Design restores the previous theme, front page settings, and site title and tagline if they were changed, and deletes the generated pages and menu. Remove Sample Data leaves the design in place. The theme is only available while this plugin is active.
+
 == Changelog ==
+
+= 0.4.0 =
+* Add the PublishPress Cart Demo Store theme, a storefront child theme of Ipsum, with its own Install and Remove Demo Store Design buttons.
+* Give generated products descriptions, excerpts, a shop order and fitting categories: Courses, Digital Downloads, and Coaching & Membership.
+* Add an option to rename the site to PublishPress Cart with a store tagline when installing the design.
+
 
 = 0.3.3 =
 * Add a distinct featured image to each generated product in PublishPress Cart and Studiocart.
