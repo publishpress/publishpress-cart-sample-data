@@ -3,7 +3,7 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
@@ -11,6 +11,15 @@ Create removable sample data for PublishPress Cart and Studiocart development an
 == Description ==
 
 Install alongside PublishPress Cart, PublishPress Cart Pro, or Studiocart. Open the active cart's Sample Data menu and click Generate Sample Data. This creates six products with distinct featured images, 180 orders dated across the previous year, 36 recurring subscriptions, categories, and tags. Product images are copied to the Media Library and removed with the sample data. If you generated products with an older version, click Add Product Images on the Sample Data screen to add images without removing orders or subscriptions. Existing featured images are preserved. Four products include real downloadable files: a workbook, a content calendar, a workshop checklist, and a starter guide. Paid generated orders for those products receive download access when the cart's download table is available. These bundled demo files are public assets served through each cart's download redirect. PublishPress Cart Pro also receives a global coupon and catalog records for a collection, post-checkout offer, and subscription upgrade path. Studiocart receives collection and post-checkout offer records when those post types are registered. The bundled `sample-data/sample_ppcart_tax_rates.csv` is a PublishPress Cart reference file for manual import; this release does not import tax rates or create affiliate records. Premium catalog records are demonstration placeholders, not fully configured checkout flows. Use Remove Sample Data to delete tagged records and their download access rows.
+
+= Store types =
+
+Generate Sample Data asks for a store type:
+
+* Creator store: Creator Course, Monthly Membership, Coaching Package, Template Bundle, Live Workshop and Free Starter Guide, in the Courses, Digital Downloads, and Coaching & Membership categories.
+* Sports store: Marathon Training Plan, Club Membership, Personal Coaching, Strength & Conditioning Pack, Summer Sports Camp and Free Warm-up Guide, in the Training Plans, Coaching & Club, and Camps & Events categories.
+
+Both have six products with images and downloads, one monthly subscription and one free product, and the same orders and subscriptions. Both store designs follow the store type: the sports store gets its own home page text, featured products, site tagline and blue and orange colours. Remove Sample Data also deletes the sample product categories once they are empty.
 
 = Demo store design =
 
@@ -37,6 +46,10 @@ A second store design, Install Block Pages Design, keeps the default WordPress t
 Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Block Pages Design restores the previous settings and deletes the pages, menu and header customization. Remove Sample Data also removes this design.
 
 == Changelog ==
+
+= 0.6.0 =
+* Added a sports store: choose Creator store or Sports store when generating sample data. Both store designs use the sports text, products and colours.
+* Remove Sample Data now deletes the empty sample product categories.
 
 = 0.5.0 =
 * Added a second store design, Block pages, that keeps the default theme and builds the store from block pages. Choose it or the Demo Store theme on the Sample Data screen.

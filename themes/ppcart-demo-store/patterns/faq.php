@@ -16,6 +16,7 @@ $ppcart_demo_faq = array(
     array(__('Can I pause or cancel the membership?', 'ppcart-demo-store'), __('Yes. Open your account, go to Subscriptions, and pause or cancel whenever you like.', 'ppcart-demo-store')),
     array(__('How do coaching sessions work?', 'ppcart-demo-store'), __('After you buy a coaching package you get a link to book your first video call at a time that suits you.', 'ppcart-demo-store')),
 );
+$ppcart_demo_faq = ppcart_demo_store_text('faq', $ppcart_demo_faq);
 ?>
 <!-- wp:group {"metadata":{"name":"Questions"},"anchor":"faq","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained","contentSize":"760px"}} -->
 <div id="faq" class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading {"textAlign":"center","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|50"}}}} -->

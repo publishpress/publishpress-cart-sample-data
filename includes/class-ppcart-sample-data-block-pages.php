@@ -138,7 +138,7 @@ final class PPCart_Sample_Data_Block_Pages
     public function shop_content($shop_id, $category_pages)
     {
         return '<!-- wp:paragraph -->
-<p>' . esc_html__('Courses, templates, coaching and membership for independent creators. Every product is delivered instantly after a secure checkout.', 'publishpress-cart-sample-data') . '</p>
+<p>' . esc_html(ppcart_sample_data_text('shop_intro', __('Courses, templates, coaching and membership for independent creators. Every product is delivered instantly after a secure checkout.', 'publishpress-cart-sample-data'))) . '</p>
 <!-- /wp:paragraph -->
 
 ' . $this->category_buttons($shop_id, $category_pages) . '
@@ -175,19 +175,19 @@ final class PPCart_Sample_Data_Block_Pages
     {
         $products = $this->products();
         $shop_url = get_permalink($shop_id);
-        $hero = $this->product_by_slug($products, 'creator-course');
-        $guide = $this->product_by_slug($products, 'free-starter-guide');
+        $hero = $this->product_by_slug($products, ppcart_sample_data_text('hero_product', 'creator-course'));
+        $guide = $this->product_by_slug($products, ppcart_sample_data_text('free_product', 'free-starter-guide'));
         $guide_url = $guide ? get_permalink($guide) : $shop_url;
 
         $html = '<!-- wp:group {"metadata":{"name":"Hero"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"backgroundColor":"accent-5","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-accent-5-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--40)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:heading {"level":1,"className":"is-style-text-display"} -->
-<h1 class="wp-block-heading is-style-text-display">' . esc_html__('Learn the skills. Use the tools. Grow your creative business.', 'publishpress-cart-sample-data') . '</h1>
+<h1 class="wp-block-heading is-style-text-display">' . esc_html(ppcart_sample_data_text('hero_title', __('Learn the skills. Use the tools. Grow your creative business.', 'publishpress-cart-sample-data'))) . '</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>' . esc_html__('Step-by-step courses, ready-to-use templates, live workshops and one-on-one coaching. Buy once, get instant access, and learn at your own pace.', 'publishpress-cart-sample-data') . '</p>
+<p>' . esc_html(ppcart_sample_data_text('hero_text', __('Step-by-step courses, ready-to-use templates, live workshops and one-on-one coaching. Buy once, get instant access, and learn at your own pace.', 'publishpress-cart-sample-data'))) . '</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -224,11 +224,11 @@ final class PPCart_Sample_Data_Block_Pages
 
 <!-- wp:group {"metadata":{"name":"Free guide checkout"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"backgroundColor":"accent-5","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-accent-5-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--40)"><!-- wp:heading -->
-<h2 class="wp-block-heading">' . esc_html__('Not sure where to start? Get the free starter guide', 'publishpress-cart-sample-data') . '</h2>
+<h2 class="wp-block-heading">' . esc_html(ppcart_sample_data_text('free_title', __('Not sure where to start? Get the free starter guide', 'publishpress-cart-sample-data'))) . '</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>' . esc_html__('It walks you through planning your first product in an afternoon. Enter your details below and it is yours straight away.', 'publishpress-cart-sample-data') . '</p>
+<p>' . esc_html(ppcart_sample_data_text('free_text', __('It walks you through planning your first product in an afternoon. Enter your details below and it is yours straight away.', 'publishpress-cart-sample-data'))) . '</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:publishpress-cart/checkout-form {"pid":"' . (int) $guide->ID . '","styleSettings":{"density":"compact"}} /--></div>
@@ -248,6 +248,7 @@ final class PPCart_Sample_Data_Block_Pages
             array(__('Learn at your pace', 'publishpress-cart-sample-data'), __('Keep your purchases in your account and come back anytime.', 'publishpress-cart-sample-data')),
             array(__('Real people', 'publishpress-cart-sample-data'), __('Questions about an order? Reply to your receipt and we help.', 'publishpress-cart-sample-data')),
         );
+        $items = ppcart_sample_data_text('benefits', $items);
         $html = '<!-- wp:columns {"metadata":{"name":"Benefits"},"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|30"}}}} -->
 <div class="wp-block-columns alignwide" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--30)">';
         foreach ($items as $item) {
@@ -355,6 +356,7 @@ final class PPCart_Sample_Data_Block_Pages
             array(__('Can I pause or cancel the membership?', 'publishpress-cart-sample-data'), __('Yes. Open your account, go to Subscriptions, and pause or cancel whenever you like.', 'publishpress-cart-sample-data')),
             array(__('How do coaching sessions work?', 'publishpress-cart-sample-data'), __('After you buy a coaching package you get a link to book your first video call at a time that suits you.', 'publishpress-cart-sample-data')),
         );
+        $items = ppcart_sample_data_text('faq', $items);
         $html = '<!-- wp:group {"metadata":{"name":"Questions"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:heading -->
 <h2 class="wp-block-heading">' . esc_html__('Questions, answered', 'publishpress-cart-sample-data') . '</h2>
