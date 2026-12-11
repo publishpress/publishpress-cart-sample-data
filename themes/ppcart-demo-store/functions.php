@@ -361,3 +361,26 @@ function ppcart_demo_store_product_archives($query)
     }
 }
 add_action('pre_get_posts', 'ppcart_demo_store_product_archives');
+
+/**
+ * Store text for the active sample data profile, or the default (creator store) text.
+ *
+ * @param string $key     Text key.
+ * @param mixed  $default Default text.
+ * @return mixed
+ */
+function ppcart_demo_store_text($key, $default)
+{
+    return function_exists('ppcart_sample_data_text') ? ppcart_sample_data_text($key, $default) : $default;
+}
+
+/**
+ * Recolour the theme for the active sample data profile.
+ */
+function ppcart_demo_store_profile_colors()
+{
+    if (! function_exists('ppcart_sample_data_profile_css')) { return; }
+    $css = ppcart_sample_data_profile_css('theme');
+    if ($css) { wp_add_inline_style('ppcart-demo-store', $css); }
+}
+add_action('wp_enqueue_scripts', 'ppcart_demo_store_profile_colors', 20);

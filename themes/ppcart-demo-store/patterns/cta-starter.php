@@ -17,12 +17,12 @@ defined('ABSPATH') || exit;
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"align":"center"} -->
-<p class="has-text-align-center"><?php esc_html_e('Download the free starter guide. It walks you through planning your first product in an afternoon, and it costs nothing.', 'ppcart-demo-store'); ?></p>
+<p class="has-text-align-center"><?php echo esc_html(ppcart_demo_store_text('cta_text', __('Download the free starter guide. It walks you through planning your first product in an afternoon, and it costs nothing.', 'ppcart-demo-store'))); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url(ppcart_demo_store_product_url('free-starter-guide')); ?>"><?php esc_html_e('Get the free guide', 'ppcart-demo-store'); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url(ppcart_demo_store_product_url(ppcart_demo_store_text('free_product', 'free-starter-guide'))); ?>"><?php esc_html_e('Get the free guide', 'ppcart-demo-store'); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>

@@ -14,7 +14,7 @@ $ppcart_demo_tax = ppcart_demo_store_category_taxonomy();
 $ppcart_demo_is_term = is_tax($ppcart_demo_tax);
 $ppcart_demo_term = $ppcart_demo_is_term ? get_queried_object() : null;
 $ppcart_demo_title = $ppcart_demo_term ? $ppcart_demo_term->name : __('Shop all products', 'ppcart-demo-store');
-$ppcart_demo_text = $ppcart_demo_term && $ppcart_demo_term->description ? $ppcart_demo_term->description : __('Courses, templates, coaching and membership for independent creators. Every product is delivered instantly after a secure checkout.', 'ppcart-demo-store');
+$ppcart_demo_text = $ppcart_demo_term && $ppcart_demo_term->description ? $ppcart_demo_term->description : ppcart_demo_store_text('shop_intro', __('Courses, templates, coaching and membership for independent creators. Every product is delivered instantly after a secure checkout.', 'ppcart-demo-store'));
 ?>
 <!-- wp:group {"metadata":{"name":"Shop introduction"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}}},"backgroundColor":"accent-5","layout":{"type":"constrained","wideSize":"1240px"}} -->
 <div class="wp-block-group alignfull has-accent-5-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)"><!-- wp:group {"align":"wide","layout":{"type":"default"}} -->

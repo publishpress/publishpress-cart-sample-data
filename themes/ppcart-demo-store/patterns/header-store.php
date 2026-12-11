@@ -13,7 +13,7 @@ defined('ABSPATH') || exit;
 
 $ppcart_demo_nav_id = absint(get_option('ppcart_demo_store_navigation_id'));
 $ppcart_demo_account = ppcart_demo_store_account_url();
-$ppcart_demo_guide = ppcart_demo_store_product_url('free-starter-guide');
+$ppcart_demo_guide = ppcart_demo_store_product_url(ppcart_demo_store_text('free_product', 'free-starter-guide'));
 
 if ($ppcart_demo_nav_id && 'wp_navigation' === get_post_type($ppcart_demo_nav_id)) {
     $ppcart_demo_nav = '<!-- wp:navigation {"ref":' . $ppcart_demo_nav_id . ',"overlayBackgroundColor":"base","overlayTextColor":"contrast","layout":{"type":"flex","justifyContent":"center"},"ariaLabel":"' . esc_attr__('Shop', 'ppcart-demo-store') . '"} /-->';
@@ -29,7 +29,7 @@ if ($ppcart_demo_nav_id && 'wp_navigation' === get_post_type($ppcart_demo_nav_id
 <div class="wp-block-group ppcart-store-announcement has-base-color has-accent-1-background-color has-text-color has-background has-link-color" style="padding-top:10px;padding-right:var(--wp--preset--spacing--30);padding-bottom:10px;padding-left:var(--wp--preset--spacing--30)"><!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"0.875rem","fontWeight":"600"}}} -->
 <p class="has-text-align-center" style="font-size:0.875rem;font-weight:600"><?php
 /* translators: %s: link to the free starter guide. */
-printf(esc_html__('New here? %s and start your first project today.', 'ppcart-demo-store'), '<a href="' . esc_url($ppcart_demo_guide) . '">' . esc_html__('Get the free starter guide', 'ppcart-demo-store') . '</a>');
+printf(esc_html(ppcart_demo_store_text('announcement', __('New here? %s and start your first project today.', 'ppcart-demo-store'))), '<a href="' . esc_url($ppcart_demo_guide) . '">' . esc_html(ppcart_demo_store_text('announcement_link', __('Get the free starter guide', 'ppcart-demo-store'))) . '</a>');
 ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->

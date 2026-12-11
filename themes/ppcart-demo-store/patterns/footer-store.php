@@ -21,7 +21,7 @@ $ppcart_demo_account = ppcart_demo_store_account_url();
 <!-- wp:site-tagline {"style":{"color":{"text":"#fbf8f3bf"},"typography":{"fontSize":"0.9375rem","fontWeight":"400"}}} /-->
 
 <!-- wp:paragraph {"style":{"color":{"text":"#fbf8f3bf"},"typography":{"fontSize":"0.9375rem"}}} -->
-<p class="has-text-color" style="color:#fbf8f3bf;font-size:0.9375rem"><?php esc_html_e('Courses, templates, coaching and a friendly membership for independent creators. Every purchase is delivered instantly through a secure checkout.', 'ppcart-demo-store'); ?></p>
+<p class="has-text-color" style="color:#fbf8f3bf;font-size:0.9375rem"><?php echo esc_html(ppcart_demo_store_text('footer_text', __('Courses, templates, coaching and a friendly membership for independent creators. Every purchase is delivered instantly through a secure checkout.', 'ppcart-demo-store'))); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -55,7 +55,7 @@ $ppcart_demo_account = ppcart_demo_store_account_url();
 <li><a href="<?php echo esc_url(home_url('/#faq')); ?>"><?php esc_html_e('Questions and answers', 'ppcart-demo-store'); ?></a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><a href="<?php echo esc_url(ppcart_demo_store_product_url('free-starter-guide')); ?>"><?php esc_html_e('Free starter guide', 'ppcart-demo-store'); ?></a></li>
+<li><a href="<?php echo esc_url(ppcart_demo_store_product_url(ppcart_demo_store_text('free_product', 'free-starter-guide'))); ?>"><?php echo esc_html(ppcart_demo_store_text('free_footer', __('Free starter guide', 'ppcart-demo-store'))); ?></a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->

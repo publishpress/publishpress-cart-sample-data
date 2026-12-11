@@ -16,6 +16,12 @@ $ppcart_demo_benefits = array(
     array('◷', __('Learn at your pace', 'ppcart-demo-store'), __('Keep your purchases in your account and come back anytime.', 'ppcart-demo-store')),
     array('☺', __('Real people', 'ppcart-demo-store'), __('Questions about an order? Reply to your receipt and we help.', 'ppcart-demo-store')),
 );
+$ppcart_demo_benefit_text = ppcart_demo_store_text('benefits', null);
+if (is_array($ppcart_demo_benefit_text)) {
+    foreach ($ppcart_demo_benefit_text as $ppcart_demo_index => $ppcart_demo_text) {
+        if (isset($ppcart_demo_benefits[$ppcart_demo_index])) { $ppcart_demo_benefits[$ppcart_demo_index] = array($ppcart_demo_benefits[$ppcart_demo_index][0], $ppcart_demo_text[0], $ppcart_demo_text[1]); }
+    }
+}
 ?>
 <!-- wp:group {"metadata":{"name":"Benefits"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}},"border":{"bottom":{"color":"var:preset|color|accent-6","width":"1px"}}},"layout":{"type":"constrained","wideSize":"1240px"}} -->
 <div class="wp-block-group alignfull" style="border-bottom-color:var(--wp--preset--color--accent-6);border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40","top":"var:preset|spacing|40"}}}} -->
