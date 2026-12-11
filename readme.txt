@@ -3,27 +3,37 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
 
 == Description ==
 
-Install alongside PublishPress Cart, PublishPress Cart Pro, or Studiocart. Open the active cart's Sample Data menu and click Generate Sample Data. This creates six products with distinct featured images, 180 orders dated across the previous year, 36 recurring subscriptions, categories, and tags. Product images are copied to the Media Library and removed with the sample data. If you generated products with an older version, click Add Product Images on the Sample Data screen to add images without removing orders or subscriptions. Existing featured images are preserved. Four products include real downloadable files: a workbook, a content calendar, a workshop checklist, and a starter guide. Paid generated orders for those products receive download access when the cart's download table is available. These bundled demo files are public assets served through each cart's download redirect. PublishPress Cart Pro also receives a global coupon and catalog records for a collection, post-checkout offer, and subscription upgrade path. Studiocart receives collection and post-checkout offer records when those post types are registered. The bundled `sample-data/sample_ppcart_tax_rates.csv` is a PublishPress Cart reference file for manual import; this release does not import tax rates or create affiliate records. Premium catalog records are demonstration placeholders, not fully configured checkout flows. Use Remove Sample Data to delete tagged records and their download access rows.
+Install alongside PublishPress Cart, PublishPress Cart Pro, or Studiocart. Open the active cart's Sample Data menu and click Generate Course Data or Generate Sports Data. Each creates six products with distinct featured images, 180 orders dated across the previous year, 36 recurring subscriptions, categories, and tags. Product images are copied to the Media Library and removed with the sample data. If you generated products with an older version, click Add Product Images on the Sample Data screen to add images without removing orders or subscriptions. Existing featured images are preserved. Four products in each set include real downloadable files, such as a workbook, a content calendar, a training plan and a warm-up guide. Paid generated orders for those products receive download access when the cart's download table is available. These bundled demo files are public assets served through each cart's download redirect. PublishPress Cart Pro also receives a global coupon and catalog records for a collection, post-checkout offer, and subscription upgrade path. Studiocart receives collection and post-checkout offer records when those post types are registered. The bundled `sample-data/sample_ppcart_tax_rates.csv` is a PublishPress Cart reference file for manual import; this release does not import tax rates or create affiliate records. Premium catalog records are demonstration placeholders, not fully configured checkout flows. Use Remove Sample Data to delete tagged records and their download access rows.
 
-= Store types =
+= Sample data and design buttons =
 
-Generate Sample Data asks for a store type:
+The Sample Data screen has a separate button for each set of data and each design.
 
-* Creator store: Creator Course, Monthly Membership, Coaching Package, Template Bundle, Live Workshop and Free Starter Guide, in the Courses, Digital Downloads, and Coaching & Membership categories.
-* Sports store: Marathon Training Plan, Club Membership, Personal Coaching, Strength & Conditioning Pack, Summer Sports Camp and Free Warm-up Guide, in the Training Plans, Coaching & Club, and Camps & Events categories.
+Data (one set at a time; remove it to switch):
 
-Both have six products with images and downloads, one monthly subscription and one free product, and the same orders and subscriptions. Both store designs follow the store type: the sports store gets its own home page text, featured products, site tagline and blue and orange colours. Remove Sample Data also deletes the sample product categories once they are empty.
+* Generate Course Data: Creator Course, Monthly Membership, Coaching Package, Template Bundle, Live Workshop and Free Starter Guide, in the Courses, Digital Downloads, and Coaching & Membership categories.
+* Generate Sports Data: Marathon Training Plan, Club Membership, Personal Coaching, Strength & Conditioning Pack, Summer Sports Camp and Free Warm-up Guide, in the Training Plans, Coaching & Club, and Camps & Events categories.
+
+Both sets have six products with images and downloads, one monthly subscription and one free product, and the same orders and subscriptions. Remove Sample Data also deletes the sample product categories once they are empty.
+
+Designs (one at a time):
+
+* Install Store Design: the Demo Store theme in teal and sand with course store text.
+* Install Sports Design: the same theme in navy, blue and orange with sports store text and the sports products featured.
+* Install Blocks Design: block pages in the default theme. Its text and colours follow the installed data.
+
+Each design offers the optional site title change, using a tagline that matches the design, and has its own Remove button.
 
 = Demo store design =
 
-The plugin includes a storefront theme, PublishPress Cart Demo Store, in its `themes` folder. It is a child theme of Ipsum, the WordPress default theme, so Ipsum must be installed. The Sample Data screen installs the data and the design separately: Generate Sample Data creates only the data, and Install Demo Store Design (PublishPress Cart only, not Studiocart) applies the design. Installing the design:
+The plugin includes a storefront theme, PublishPress Cart Demo Store, in its `themes` folder. It is a child theme of Ipsum, the WordPress default theme, so Ipsum must be installed. The Sample Data screen installs the data and the design separately: the Generate buttons create only the data, and Install Store Design or Install Sports Design (PublishPress Cart only, not Studiocart) applies the theme. Installing the design:
 
 * switches to the PublishPress Cart Demo Store theme,
 * adds Home, Shop and My account pages (an existing published `shop` page or Cart account page is reused),
@@ -31,11 +41,11 @@ The plugin includes a storefront theme, PublishPress Cart Demo Store, in its `th
 * sets the Home page as the front page,
 * optionally changes the site title to "PublishPress Cart" and the tagline to "Courses, templates and coaching for creators" (checked by default).
 
-The theme has a store header and footer, a home page with a hero, product grid, category tiles, membership highlight and questions, a Shop page, product category archives, and a single product template with the Cart checkout form. It shows Cart products, so it works best with the sample data. Remove Demo Store Design restores the previous theme, front page settings, and site title and tagline if they were changed, and deletes the generated pages and menu. Remove Sample Data leaves the design in place. The theme is only available while this plugin is active.
+The theme has a store header and footer, a home page with a hero, product grid, category tiles, membership highlight and questions, a Shop page, product category archives, and a single product template with the Cart checkout form. It shows Cart products, so it works best with the sample data. Remove Store Design (or Remove Sports Design) restores the previous theme, front page settings, and site title and tagline if they were changed, and deletes the generated pages and menu. Remove Sample Data leaves the design in place. The theme is only available while this plugin is active.
 
 = Block pages design =
 
-A second store design, Install Block Pages Design, keeps the default WordPress theme (Ipsum) and its own templates instead of adding new ones. The store is built from ordinary pages made of core blocks:
+A second store design, Install Blocks Design, keeps the default WordPress theme (Ipsum) and its own templates instead of adding new ones. The store is built from ordinary pages made of core blocks:
 
 * a Home page (Ipsum's "Pages No Title" template) with a hero, benefits, three bestsellers with prices, category tiles, a Cart checkout block for the Free Starter Guide, and questions,
 * a Shop page with category buttons and a product Query Loop,
@@ -43,9 +53,12 @@ A second store design, Install Block Pages Design, keeps the default WordPress t
 * a My account page and a Shop menu,
 * a simpler Ipsum header with a logo mark, the site name and the Shop menu (saved as a header customization, and skipped if the header is already customized).
 
-Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Block Pages Design restores the previous settings and deletes the pages, menu and header customization. Remove Sample Data also removes this design.
+Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Blocks Design restores the previous settings and deletes the pages, menu and header customization. Remove Sample Data also removes this design.
 
 == Changelog ==
+
+= 0.7.0 =
+* Separate buttons for each data set (Generate Course Data, Generate Sports Data) and each design (Store, Sports, Blocks). The Sports design can be used with either data set.
 
 = 0.6.0 =
 * Added a sports store: choose Creator store or Sports store when generating sample data. Both store designs use the sports text, products and colours.

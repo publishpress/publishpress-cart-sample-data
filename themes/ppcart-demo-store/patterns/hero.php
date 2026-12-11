@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
 
 $ppcart_demo_course = get_page_by_path(ppcart_demo_store_text('hero_product', 'creator-course'), OBJECT, ppcart_demo_store_product_type());
 $ppcart_demo_course_price = $ppcart_demo_course instanceof WP_Post ? ppcart_demo_store_price($ppcart_demo_course->ID) : '';
-$ppcart_demo_image = ppcart_demo_store_product_image(ppcart_demo_store_text('hero_product', 'creator-course'), 'hero.jpg');
+$ppcart_demo_image = ppcart_demo_store_product_image(ppcart_demo_store_text('hero_product', 'creator-course'), ppcart_demo_store_text('hero_fallback', 'hero.jpg'));
 ?>
 <!-- wp:group {"metadata":{"name":"Hero"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"margin":{"top":"0","bottom":"0"}}},"backgroundColor":"accent-5","layout":{"type":"constrained","wideSize":"1240px"}} -->
 <div class="wp-block-group alignfull has-accent-5-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40)"><!-- wp:columns {"verticalAlignment":"center","align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|70","top":"var:preset|spacing|60"}}}} -->
