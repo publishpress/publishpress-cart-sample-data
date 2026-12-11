@@ -21,6 +21,21 @@ if (! function_exists('ppcart_sample_data_profile')) {
     }
 }
 
+if (! function_exists('ppcart_sample_data_look')) {
+    /**
+     * Look of the installed store design: the Store and Sports designs set their own,
+     * and the Block Pages design follows the sample data.
+     */
+    function ppcart_sample_data_look()
+    {
+        $store = get_option('ppcart_sample_data_store_backup');
+        if (is_array($store) && ! empty($store['store']) && ! empty($store['look'])) {
+            return 'sports' === $store['look'] ? 'sports' : 'creator';
+        }
+        return ppcart_sample_data_profile();
+    }
+}
+
 if (! function_exists('ppcart_sample_data_profiles')) {
     /**
      * Profile names for the Sample Data screen.
@@ -47,6 +62,8 @@ if (! function_exists('ppcart_sample_data_sports_text')) {
             'hero_product'        => 'marathon-training-plan',
             'membership_product'  => 'club-membership',
             'free_product'        => 'free-warm-up-guide',
+            'hero_fallback'       => 'hero-sports.jpg',
+            'membership_fallback' => 'membership-sports.jpg',
             'hero_eyebrow'        => __('For runners and athletes', 'publishpress-cart-sample-data'),
             'hero_title'          => __('Train smarter. Race faster. Enjoy every session.', 'publishpress-cart-sample-data'),
             'hero_text'           => __('Structured training plans, strength workouts, sports camps and one-on-one coaching. Buy once, start today, and train at your own pace.', 'publishpress-cart-sample-data'),
@@ -88,7 +105,7 @@ if (! function_exists('ppcart_sample_data_sports_text')) {
 
 if (! function_exists('ppcart_sample_data_text')) {
     /**
-     * Text for the active store profile.
+     * Text for the installed store design's look.
      *
      * @param string $key     Text key.
      * @param mixed  $default Creator store text, used for the creator profile or a missing key.
@@ -96,7 +113,7 @@ if (! function_exists('ppcart_sample_data_text')) {
      */
     function ppcart_sample_data_text($key, $default)
     {
-        if ('sports' !== ppcart_sample_data_profile()) { return $default; }
+        if ('sports' !== ppcart_sample_data_look()) { return $default; }
         $text = ppcart_sample_data_sports_text();
         return array_key_exists($key, $text) ? $text[$key] : $default;
     }
@@ -110,7 +127,7 @@ if (! function_exists('ppcart_sample_data_profile_css')) {
      */
     function ppcart_sample_data_profile_css($design)
     {
-        if ('sports' !== ppcart_sample_data_profile()) { return ''; }
+        if ('sports' !== ppcart_sample_data_look()) { return ''; }
         $colors = 'theme' === $design
             ? array('base' => '#f7f9fc', 'contrast' => '#0f172a', 'accent-1' => '#1d4ed8', 'accent-2' => '#f97316', 'accent-3' => '#0b1530', 'accent-4' => '#e3ebff', 'accent-5' => '#eaf0f8', 'accent-6' => '#0f172a26')
             : array('contrast' => '#0b1530', 'accent-5' => '#e6eefc');
