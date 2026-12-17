@@ -3,7 +3,7 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
@@ -28,6 +28,7 @@ Designs (one at a time):
 * Install Store Design: the Demo Store theme in teal and sand with course store text.
 * Install Sports Design: the same theme in navy, blue and orange with sports store text and the sports products featured.
 * Install Blocks Design: block pages in the default theme. Its text and colours follow the installed data.
+* Install Elementor Design: editable Elementor pages on Hello Elementor. Its text, images and colours follow the installed data.
 
 Each design offers the optional site title change, using a tagline that matches the design, and has its own Remove button.
 
@@ -55,7 +56,17 @@ A second store design, Install Blocks Design, keeps the default WordPress theme 
 
 Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Blocks Design restores the previous settings and deletes the pages, menu and header customization. Remove Sample Data also removes this design.
 
+= Elementor design =
+
+Install and activate the free Elementor plugin, and install the Hello Elementor theme. Generate course or sports data, then click Install Elementor Design. The plugin switches to Hello Elementor and creates editable Elementor Home, Shop and category pages with product images, prices, a membership section and a checkout form for the free guide. Product cards link to Cart's product checkout pages. The Hello header gets a Shop menu with category and account links. Elementor Pro is not required.
+
+The design uses the selected sample data, so Remove Sample Data also removes the Elementor pages and restores the previous theme, front page, site title and tagline, and Hello menu assignment. Remove Elementor Design keeps the product data. Existing pages and menus are not overwritten. Only one design can be installed at a time.
+
 == Changelog ==
+
+= 0.8.0 =
+* Add an Elementor design on Hello Elementor with editable Home, Shop and category pages, responsive layouts, product images and checkout form.
+* Restore the previous Hello menu assignment when removing the design.
 
 = 0.7.0 =
 * Separate buttons for each data set (Generate Course Data, Generate Sports Data) and each design (Store, Sports, Blocks). The Sports design can be used with either data set.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PublishPress Cart Sample Data
  * Description: Creates removable demo products, images, orders, subscriptions, and catalog records for PublishPress Cart or Studiocart.
- * Version: 0.7.0
+ * Version: 0.8.0
  * Author: PublishPress
  * Author URI: https://publishpress.com/
  * License: GPL-2.0-or-later
@@ -15,6 +15,7 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/includes/store-profiles.php';
 require_once __DIR__ . '/includes/class-ppcart-sample-data-block-pages.php';
+require_once __DIR__ . '/includes/class-ppcart-sample-data-elementor-pages.php';
 
 final class PPCart_Sample_Data_Plugin
 {
@@ -34,7 +35,9 @@ final class PPCart_Sample_Data_Plugin
         add_action('admin_post_ppcart_sample_data_add_images', array($this, 'add_images'));
         add_action('admin_post_ppcart_sample_data_apply_store', array($this, 'apply_store_request'));
         add_action('wp_enqueue_scripts', array($this, 'header_styles'));
+        add_filter('body_class', array($this, 'store_body_class'));
         add_action('admin_post_ppcart_sample_data_apply_blocks', array($this, 'apply_blocks_request'));
+        add_action('admin_post_ppcart_sample_data_apply_elementor', array($this, 'apply_elementor_request'));
         add_action('admin_post_ppcart_sample_data_remove_store', array($this, 'remove_store_request'));
         add_action('admin_post_ppcart_sample_data_remove', array($this, 'remove'));
     }
@@ -69,12 +72,12 @@ final class PPCart_Sample_Data_Plugin
                 <?php endforeach; ?>
             <?php endif; ?>
 
-            <?php if ($this->store_available() || (! $this->is_studiocart() && $this->default_theme())) : ?>
+            <?php if (! $this->is_studiocart()) : ?>
                 <h2><?php esc_html_e('Store design', 'publishpress-cart-sample-data'); ?></h2>
                 <?php $design = $this->installed_design(); if ($design) :
-                    $design_name = 'blocks' === $design ? __('Blocks', 'publishpress-cart-sample-data') : ('sports' === ppcart_sample_data_look() ? __('Sports', 'publishpress-cart-sample-data') : __('Store', 'publishpress-cart-sample-data')); ?>
+                    $design_name = 'elementor' === $design ? __('Elementor', 'publishpress-cart-sample-data') : ('blocks' === $design ? __('Blocks', 'publishpress-cart-sample-data') : ('sports' === ppcart_sample_data_look() ? __('Sports', 'publishpress-cart-sample-data') : __('Store', 'publishpress-cart-sample-data'))); ?>
                     <p><?php echo esc_html(sprintf(__('The %s design is installed. Removing it restores your previous theme, home page settings, and site title and tagline if they were changed.', 'publishpress-cart-sample-data'), $design_name));
-                    if ('blocks' === $design) { echo ' ' . esc_html__('Removing the sample data also removes this design, because its pages are built from the products.', 'publishpress-cart-sample-data'); } ?> <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('View the store', 'publishpress-cart-sample-data'); ?></a></p>
+                    if (in_array($design, array('blocks', 'elementor'), true)) { echo ' ' . esc_html__('Removing the sample data also removes this design, because its pages are built from the products.', 'publishpress-cart-sample-data'); } ?> <a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('View the store', 'publishpress-cart-sample-data'); ?></a></p>
                     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_remove_store" /><?php wp_nonce_field('ppcart_sample_data_remove_store'); submit_button(sprintf(__('Remove %s Design', 'publishpress-cart-sample-data'), $design_name), 'delete', 'submit', false); ?></form>
                 <?php else : ?>
                     <p><?php esc_html_e('Install one design at a time. Each adds Home, Shop and account pages and a shop menu, and can be removed cleanly.', 'publishpress-cart-sample-data'); ?></p>
@@ -100,6 +103,13 @@ final class PPCart_Sample_Data_Plugin
                         <?php else : ?>
                             <p><em><?php esc_html_e('Generate course or sports data first.', 'publishpress-cart-sample-data'); ?></em></p>
                         <?php endif; ?>
+                    <?php endif; ?>
+                    <h3><?php esc_html_e('Elementor', 'publishpress-cart-sample-data'); ?></h3>
+                    <p><?php esc_html_e('Builds editable Home, Shop and category pages with Elementor on the Hello Elementor theme. Product cards use the generated images and link to Cart checkout pages. The design follows your course or sports data.', 'publishpress-cart-sample-data'); ?></p>
+                    <?php if ($this->elementor_available()) : ?>
+                        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_apply_elementor" /><?php echo $rename(ppcart_sample_data_profile()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?><?php wp_nonce_field('ppcart_sample_data_apply_elementor'); submit_button(__('Install Elementor Design', 'publishpress-cart-sample-data'), 'primary', 'submit', false); ?></form>
+                    <?php else : ?>
+                        <p><em><?php esc_html_e('Generate course or sports data and activate Elementor. Install the Hello Elementor theme first.', 'publishpress-cart-sample-data'); ?></em></p>
                     <?php endif; ?>
                 <?php endif; ?>
             <?php endif; ?>
@@ -157,10 +167,20 @@ final class PPCart_Sample_Data_Plugin
      */
     public function header_styles()
     {
+        if ('elementor' === $this->installed_design()) {
+            wp_enqueue_style('ppcart-sample-data-elementor', plugin_dir_url(__FILE__) . 'assets/elementor-store.css', array(), '0.8.0');
+            return;
+        }
         if ('blocks' !== $this->installed_design()) { return; }
         wp_register_style('ppcart-sample-data-header', false, array(), '0.7.0');
         wp_enqueue_style('ppcart-sample-data-header');
         wp_add_inline_style('ppcart-sample-data-header', ppcart_sample_data_profile_css('blocks') . '.ppcart-logo-mark{flex:0 0 36px;width:36px;height:36px;margin:0;padding:0;border-radius:9px;background:var(--wp--preset--color--contrast);line-height:36px;text-align:center;font-weight:700}.ppcart-logo-mark a{display:block;color:var(--wp--preset--color--base);text-decoration:none}.ppcart-store-name{white-space:nowrap}.ppcart-store-name a{text-decoration:none}');
+    }
+
+    public function store_body_class($classes)
+    {
+        if ('elementor' === $this->installed_design() && 'sports' === ppcart_sample_data_look()) { $classes[] = 'ppcart-sports-store'; }
+        return $classes;
     }
 
     public function apply_blocks_request()
@@ -172,6 +192,18 @@ final class PPCart_Sample_Data_Plugin
             $this->rename_site(ppcart_sample_data_profile());
         }
         $this->apply_blocks();
+        $this->redirect();
+    }
+
+    public function apply_elementor_request()
+    {
+        $this->authorize('ppcart_sample_data_apply_elementor');
+        if (! $this->elementor_available()) { wp_die(esc_html__('The Elementor design needs PublishPress Cart, generated sample data, the active Elementor plugin, and the Hello Elementor theme.', 'publishpress-cart-sample-data')); }
+        if ($this->store_applied()) { wp_die(esc_html__('Remove the installed store design first.', 'publishpress-cart-sample-data')); }
+        if (! empty($_POST['ppcart_rename_site'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in authorize().
+            $this->rename_site(ppcart_sample_data_profile());
+        }
+        $this->apply_elementor();
         $this->redirect();
     }
 
@@ -204,7 +236,7 @@ final class PPCart_Sample_Data_Plugin
     }
 
     /**
-     * Which store design is installed: "theme", "blocks", or "".
+     * Which store design is installed: "theme", "blocks", "elementor", or "".
      */
     private function installed_design()
     {
@@ -229,6 +261,13 @@ final class PPCart_Sample_Data_Plugin
     private function blocks_available()
     {
         return ! $this->is_studiocart() && $this->cart_is_available() && $this->default_theme() && $this->count_records();
+    }
+
+    private function elementor_available()
+    {
+        $theme = wp_get_theme('hello-elementor');
+        return ! $this->is_studiocart() && $this->cart_is_available() && $this->count_records()
+            && did_action('elementor/loaded') && $theme->exists() && ! $theme->errors();
     }
 
     /**
@@ -395,6 +434,53 @@ final class PPCart_Sample_Data_Plugin
         flush_rewrite_rules(false);
     }
 
+    /** Build Elementor pages with Hello's ordinary header and footer. */
+    private function apply_elementor()
+    {
+        $this->backup_settings();
+        $this->set_value('look', ppcart_sample_data_profile());
+        if (get_stylesheet() !== 'hello-elementor') { switch_theme('hello-elementor'); }
+
+        $builder = new PPCart_Sample_Data_Elementor_Pages($this->type('product'), $this->type('product_cat'), $this->meta('pay_options'));
+        $account = $this->account_page();
+        $shop = $this->new_page(__('Shop', 'publishpress-cart-sample-data'), 'shop', '', 0);
+        $category_pages = array();
+        foreach ($builder->categories() as $term) {
+            $category_pages[$term->term_id] = $this->new_page($term->name, $term->slug, '', $shop);
+        }
+        foreach ($builder->categories() as $term) {
+            if (! empty($category_pages[$term->term_id])) {
+                $builder->save_page($category_pages[$term->term_id], $builder->category_content($term, $shop, $category_pages));
+            }
+        }
+        if ($shop) { $builder->save_page($shop, $builder->shop_content($shop, $category_pages)); }
+        $home = $this->new_page(__('Home', 'publishpress-cart-sample-data'), 'store-home', '', 0);
+        if ($home) { $builder->save_page($home, $builder->home_content($shop, $category_pages)); }
+
+        $locations = get_theme_mod('nav_menu_locations', array());
+        $this->set_value('hello_nav_locations', $locations);
+        $menu = wp_create_nav_menu(sprintf(__('Sample store menu %s', 'publishpress-cart-sample-data'), wp_generate_password(6, false)));
+        if (! is_wp_error($menu)) {
+            if ($home) { wp_update_nav_menu_item($menu, 0, array('menu-item-title' => __('Home', 'publishpress-cart-sample-data'), 'menu-item-object' => 'page', 'menu-item-object-id' => $home, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish')); }
+            if ($shop) { wp_update_nav_menu_item($menu, 0, array('menu-item-title' => __('Shop', 'publishpress-cart-sample-data'), 'menu-item-object' => 'page', 'menu-item-object-id' => $shop, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish')); }
+            foreach ($builder->categories() as $term) {
+                if (empty($category_pages[$term->term_id])) { continue; }
+                wp_update_nav_menu_item($menu, 0, array('menu-item-title' => $term->name, 'menu-item-object' => 'page', 'menu-item-object-id' => $category_pages[$term->term_id], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish'));
+            }
+            if ($account) { wp_update_nav_menu_item($menu, 0, array('menu-item-title' => __('My account', 'publishpress-cart-sample-data'), 'menu-item-object' => 'page', 'menu-item-object-id' => $account, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish')); }
+            $locations['menu-1'] = $menu;
+            set_theme_mod('nav_menu_locations', $locations);
+            $this->set_value('hello_menu_id', $menu);
+        }
+        if ($home) {
+            update_option('show_on_front', 'page');
+            update_option('page_on_front', $home);
+        }
+        $this->set_flag('store');
+        $this->set_value('design', 'elementor');
+        flush_rewrite_rules(false);
+    }
+
     /**
      * Save a store header as a customization of the theme's header part:
      * a logo mark, the site name and the shop menu, without the tagline.
@@ -461,6 +547,14 @@ final class PPCart_Sample_Data_Plugin
     {
         $backup = get_option(self::STORE_OPTION);
         if (! is_array($backup)) { return; }
+        if (isset($backup['hello_nav_locations'])) {
+            $hello_mods = get_option('theme_mods_hello-elementor', array());
+            if (is_array($hello_mods)) {
+                $hello_mods['nav_menu_locations'] = $backup['hello_nav_locations'];
+                update_option('theme_mods_hello-elementor', $hello_mods);
+            }
+        }
+        if (! empty($backup['hello_menu_id'])) { wp_delete_nav_menu((int) $backup['hello_menu_id']); }
         foreach (get_posts(array('post_type' => array('page', 'wp_navigation', 'wp_template_part'), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => self::META_KEY, 'meta_value' => '1')) as $id) {
             wp_delete_post($id, true);
         }
@@ -478,8 +572,8 @@ final class PPCart_Sample_Data_Plugin
     public function remove()
     {
         $this->authorize('ppcart_sample_data_remove');
-        // The block pages design is built from the products, so it goes with them.
-        if ('blocks' === $this->installed_design()) { $this->restore_store(); }
+        // These page designs are built from the generated products.
+        if (in_array($this->installed_design(), array('blocks', 'elementor'), true)) { $this->restore_store(); }
         $this->delete_generated_images();
         foreach (get_posts(array('post_type' => $this->record_types(), 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => self::META_KEY, 'meta_value' => '1')) as $id) {
             if (get_post_type($id) === $this->type('order')) { $this->remove_download_access($id); }
