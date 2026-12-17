@@ -109,7 +109,12 @@ final class PPCart_Sample_Data_Plugin
                     <?php if ($this->elementor_available()) : ?>
                         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>"><input type="hidden" name="action" value="ppcart_sample_data_apply_elementor" /><?php echo $rename(ppcart_sample_data_profile()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?><?php wp_nonce_field('ppcart_sample_data_apply_elementor'); submit_button(__('Install Elementor Design', 'publishpress-cart-sample-data'), 'primary', 'submit', false); ?></form>
                     <?php else : ?>
-                        <p><em><?php esc_html_e('Generate course or sports data and activate Elementor. Install the Hello Elementor theme first.', 'publishpress-cart-sample-data'); ?></em></p>
+                        <p><?php esc_html_e('To install this design:', 'publishpress-cart-sample-data'); ?></p>
+                        <ul class="ul-disc">
+                            <?php foreach ($this->elementor_missing_requirements() as $requirement) : ?>
+                                <li><?php echo esc_html($requirement); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
                     <?php endif; ?>
                 <?php endif; ?>
             <?php endif; ?>
@@ -198,7 +203,7 @@ final class PPCart_Sample_Data_Plugin
     public function apply_elementor_request()
     {
         $this->authorize('ppcart_sample_data_apply_elementor');
-        if (! $this->elementor_available()) { wp_die(esc_html__('The Elementor design needs PublishPress Cart, generated sample data, the active Elementor plugin, and the Hello Elementor theme.', 'publishpress-cart-sample-data')); }
+        if (! $this->elementor_available()) { wp_die(esc_html(implode(' ', $this->elementor_missing_requirements()))); }
         if ($this->store_applied()) { wp_die(esc_html__('Remove the installed store design first.', 'publishpress-cart-sample-data')); }
         if (! empty($_POST['ppcart_rename_site'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in authorize().
             $this->rename_site(ppcart_sample_data_profile());
@@ -265,9 +270,27 @@ final class PPCart_Sample_Data_Plugin
 
     private function elementor_available()
     {
+        return ! $this->elementor_missing_requirements();
+    }
+
+    /** Report only the missing prerequisites, so an active Hello theme is not blamed. */
+    private function elementor_missing_requirements()
+    {
+        $missing = array();
+        if ($this->is_studiocart() || ! $this->cart_is_available()) {
+            $missing[] = __('Activate PublishPress Cart.', 'publishpress-cart-sample-data');
+        }
+        if (! $this->count_records()) {
+            $missing[] = __('Generate course or sports sample data.', 'publishpress-cart-sample-data');
+        }
+        if (! did_action('elementor/loaded')) {
+            $missing[] = __('Install and activate the Elementor plugin. Hello Elementor is the theme, not the plugin.', 'publishpress-cart-sample-data');
+        }
         $theme = wp_get_theme('hello-elementor');
-        return ! $this->is_studiocart() && $this->cart_is_available() && $this->count_records()
-            && did_action('elementor/loaded') && $theme->exists() && ! $theme->errors();
+        if (! $theme->exists() || $theme->errors()) {
+            $missing[] = __('Install the Hello Elementor theme.', 'publishpress-cart-sample-data');
+        }
+        return $missing;
     }
 
     /**
