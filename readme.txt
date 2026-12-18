@@ -3,7 +3,7 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
@@ -58,11 +58,15 @@ Product pages use Cart's own product template. This design needs the sample data
 
 = Elementor design =
 
-Install and activate the free Elementor plugin, and install the Hello Elementor theme. Generate course or sports data, then click Install Elementor Design. The plugin switches to Hello Elementor and creates editable Elementor Home, Shop and category pages with product images, prices, a membership section and a checkout form for the free guide. Product cards link to Cart's product checkout pages. The Hello header gets a Shop menu with category and account links. Elementor Pro is not required.
+Install and activate the free Elementor plugin, and install the Hello Elementor theme. Generate course or sports data, then click Install Elementor Design. The plugin switches to Hello Elementor and creates editable Elementor Home, Shop, category, and product checkout layouts with product images, prices, a membership section and Cart checkout forms. A plugin-created account page also gets an Elementor layout; an existing account page is left intact. Product cards link to the existing Cart product URLs, which show the matching Elementor checkout layout. Cart's receipt shortcode also renders in that layout after purchase. The Hello header gets a Shop menu with category and account links. Elementor Pro is not required. Cart's sample storefront goes directly from product selection to checkout; it has no separate cart page.
 
 The design uses the selected sample data, so Remove Sample Data also removes the Elementor pages and restores the previous theme, front page, site title and tagline, and Hello menu assignment. Remove Elementor Design keeps the product data. Existing pages and menus are not overwritten. Only one design can be installed at a time.
 
 == Changelog ==
+
+= 0.8.1 =
+* Keep the Elementor store design legible when another Elementor site kit defines global fonts, buttons and backgrounds.
+* Show generated product checkout URLs and receipts with editable Elementor layouts on Hello Elementor. Style the generated account page when it belongs to the sample-data plugin.
 
 = 0.8.0 =
 * Add an Elementor design on Hello Elementor with editable Home, Shop and category pages, responsive layouts, product images and checkout form.

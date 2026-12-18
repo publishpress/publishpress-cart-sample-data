@@ -178,4 +178,42 @@ final class PPCart_Sample_Data_Elementor_Pages
             $this->section(__('Explore products', 'publishpress-cart-sample-data'), '', array($this->product_grid($products))),
         );
     }
+
+    /** A native Elementor checkout layout for one generated Cart product. */
+    public function product_content($product, $shop_id)
+    {
+        $image = $this->image($product);
+        $details = array();
+        if ($image) { $details[] = $image; }
+        $details[] = $this->widget('text-editor', array('editor' => wp_kses_post($product->post_content)));
+        if ($shop_id) { $details[] = $this->button(__('Back to the shop', 'publishpress-cart-sample-data'), get_permalink($shop_id)); }
+
+        $checkout = array(
+            $this->heading(__('Secure checkout', 'publishpress-cart-sample-data'), 'h2'),
+            $this->widget('shortcode', array('shortcode' => '[ppcart_form id="' . (int) $product->ID . '"]')),
+        );
+
+        return array(
+            $this->container('page-intro', array(
+                $this->text(__('Instant access after checkout', 'publishpress-cart-sample-data')),
+                $this->heading(esc_html(get_the_title($product)), 'h1'),
+                $this->text($product->post_excerpt),
+            )),
+            $this->container('checkout-layout', array(
+                $this->container('checkout-details', $details),
+                $this->container('checkout-form', $checkout),
+            )),
+        );
+    }
+
+    public function account_content()
+    {
+        return array(
+            $this->container('page-intro', array(
+                $this->heading(__('My account', 'publishpress-cart-sample-data'), 'h1'),
+                $this->text(__('Your orders, downloads and subscriptions in one place.', 'publishpress-cart-sample-data')),
+            )),
+            $this->container('account', array($this->widget('shortcode', array('shortcode' => '[ppcart_account]')))),
+        );
+    }
 }
