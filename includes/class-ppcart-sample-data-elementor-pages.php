@@ -159,10 +159,13 @@ final class PPCart_Sample_Data_Elementor_Pages
 
     public function shop_content($shop_id, $category_pages)
     {
+        $catalog = shortcode_exists('ppcart_shop')
+            ? array($this->widget('shortcode', array('shortcode' => '[ppcart_shop perpage="24" pagination="numbers"]')))
+            : array($this->product_grid($this->catalog->products()));
         return array(
             $this->container('page-intro', array($this->heading(__('The shop', 'publishpress-cart-sample-data'), 'h1'), $this->text(ppcart_sample_data_text('shop_intro', __('Courses, templates, coaching and membership for independent creators.', 'publishpress-cart-sample-data'))))),
             $this->category_links($shop_id, $category_pages),
-            $this->section(__('All products', 'publishpress-cart-sample-data'), '', array($this->product_grid($this->catalog->products()))),
+            $this->section(__('All products', 'publishpress-cart-sample-data'), '', $catalog),
         );
     }
 
@@ -172,11 +175,37 @@ final class PPCart_Sample_Data_Elementor_Pages
         foreach ($this->catalog->products() as $product) {
             if (has_term($term->term_id, $term->taxonomy, $product)) { $products[] = $product; }
         }
+        $catalog = shortcode_exists('ppcart_shop')
+            ? array($this->widget('shortcode', array('shortcode' => '[ppcart_shop categories="' . (int) $term->term_id . '" perpage="24" pagination="numbers"]')))
+            : array($this->product_grid($products));
         return array(
             $this->container('page-intro', array($this->heading($term->name, 'h1'), $this->text($term->description))),
             $this->category_links($shop_id, $category_pages),
-            $this->section(__('Explore products', 'publishpress-cart-sample-data'), '', array($this->product_grid($products))),
+            $this->section(__('Explore products', 'publishpress-cart-sample-data'), '', $catalog),
         );
+    }
+
+    private function store_page_content($title, $intro, $shortcode, $class)
+    {
+        return array(
+            $this->container('page-intro', array($this->heading($title, 'h1'), $this->text($intro))),
+            $this->container($class, array($this->widget('shortcode', array('shortcode' => $shortcode)))),
+        );
+    }
+
+    public function cart_content()
+    {
+        return $this->store_page_content(__('Your cart', 'publishpress-cart-sample-data'), __('Review your products before checkout.', 'publishpress-cart-sample-data'), '[ppcart_cart]', 'cart-page');
+    }
+
+    public function checkout_content()
+    {
+        return $this->store_page_content(__('Checkout', 'publishpress-cart-sample-data'), __('Complete your order securely.', 'publishpress-cart-sample-data'), '[ppcart_cart_checkout]', 'cart-checkout-page');
+    }
+
+    public function confirmation_content()
+    {
+        return $this->store_page_content(__('Order confirmation', 'publishpress-cart-sample-data'), __('Your order details are below.', 'publishpress-cart-sample-data'), '[ppcart_sample_confirmation]', 'confirmation-page');
     }
 
     /** A native Elementor checkout layout for one generated Cart product. */
