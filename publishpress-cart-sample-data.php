@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PublishPress Cart Sample Data
  * Description: Creates removable demo products, images, orders, subscriptions, and catalog records for PublishPress Cart or Studiocart.
- * Version: 0.8.2
+ * Version: 0.8.3
  * Author: PublishPress
  * Author URI: https://publishpress.com/
  * License: GPL-2.0-or-later
@@ -178,7 +178,7 @@ final class PPCart_Sample_Data_Plugin
     public function header_styles()
     {
         if ('elementor' === $this->installed_design()) {
-            wp_enqueue_style('ppcart-sample-data-elementor', plugin_dir_url(__FILE__) . 'assets/elementor-store.css', array(), '0.8.2');
+            wp_enqueue_style('ppcart-sample-data-elementor', plugin_dir_url(__FILE__) . 'assets/elementor-store.css', array(), '0.8.3');
             return;
         }
         if ('blocks' !== $this->installed_design()) { return; }
@@ -259,6 +259,21 @@ final class PPCart_Sample_Data_Plugin
         if ($shop && shortcode_exists('ppcart_cart_checkout')) {
             $cart = $this->install_elementor_cart_pages($builder, $shop);
             $this->sync_elementor_menu($account, $cart);
+        }
+        if (class_exists('PPCart_Layout_Embeds') && method_exists('PPCart_Layout_Embeds', 'widget_definitions')) {
+            $widgets = PPCart_Layout_Embeds::widget_definitions();
+            $target = isset($widgets['receipt']) ? 'receipt' : 'core';
+            $backup = get_option(self::STORE_OPTION, array());
+            if (($backup['widgets_version'] ?? '') !== $target) {
+                $changed = false;
+                foreach (get_posts(array('post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => self::META_KEY, 'meta_value' => '1')) as $page_id) {
+                    $changed = $builder->upgrade_cart_widgets($page_id) || $changed;
+                }
+                $this->set_value('widgets_version', $target);
+                if ($changed && isset(\Elementor\Plugin::$instance->files_manager) && method_exists(\Elementor\Plugin::$instance->files_manager, 'clear_cache')) {
+                    \Elementor\Plugin::$instance->files_manager->clear_cache();
+                }
+            }
         }
     }
 

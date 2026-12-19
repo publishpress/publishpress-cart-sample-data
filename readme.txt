@@ -3,7 +3,7 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.8.2
+Stable tag: 0.8.3
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
@@ -58,11 +58,16 @@ Product pages use Cart's own product template. This design needs the sample data
 
 = Elementor design =
 
-Install and activate the free Elementor plugin, and install the Hello Elementor theme. Generate course or sports data, then click Install Elementor Design. The plugin switches to Hello Elementor and creates editable Elementor Home, Shop, category, product checkout, Cart, Checkout, My Account and Confirmation pages. The Shop page uses Cart's native product catalog when the shopping cart feature is available, so eligible products can be added to the cart and purchased through the assigned Cart and Checkout pages. Subscription products keep their own checkout. The Cart, Checkout, Account and Confirmation layouts use their Cart shortcodes in Elementor widgets. Existing assigned pages are preserved; the design assigns its own pages and restores the previous assignments when removed. The Hello header gets a Shop menu with category, Cart and account links. Elementor Pro is not required. Older Cart versions without the shopping cart feature retain the direct product checkout flow.
+Install and activate the free Elementor plugin, and install the Hello Elementor theme. Generate course or sports data, then click Install Elementor Design. The plugin switches to Hello Elementor and creates editable Elementor Home, Shop, category, product checkout, Cart, Checkout, My Account and Confirmation pages. The Shop page uses Cart's native product catalog when the shopping cart feature is available, so eligible products can be added to the cart and purchased through the assigned Cart and Checkout pages. Subscription products keep their own checkout. Pages use PublishPress Cart's native Elementor widgets when available; the Receipt widget requires a Cart version that includes it. Older versions retain shortcode fallbacks. Existing assigned pages are preserved; the design assigns its own pages and restores the previous assignments when removed. The Hello header gets a Shop menu with category, Cart and account links. Elementor Pro is not required. Older Cart versions without the shopping cart feature retain the direct product checkout flow.
 
 The design uses the selected sample data, so Remove Sample Data also removes the Elementor pages and restores the previous theme, front page, site title and tagline, Cart page assignments, shopping cart setting, and Hello menu assignment. Remove Elementor Design keeps the product data. Existing non-sample pages and menus are not overwritten. Only one design can be installed at a time.
 
 == Changelog ==
+
+= 0.8.3 =
+* Restore the full width of product checkout pages under Hello Elementor.
+* Use native PublishPress Cart Elementor widgets for generated checkout, shop, cart and account layouts, with safe fallbacks on older Cart versions.
+* Convert matching shortcode widgets on an existing generated Elementor store without changing other widgets.
 
 = 0.8.2 =
 * Stack the Elementor product details and checkout cards before medium-width screens make the details unreadable.
