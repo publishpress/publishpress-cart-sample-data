@@ -3,7 +3,7 @@ Contributors: publishpress
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.8.3
 License: GPLv2 or later
 
 Create removable sample data for PublishPress Cart and Studiocart development and QA sites.
@@ -28,6 +28,7 @@ Designs (one at a time):
 * Install Store Design: the Demo Store theme in teal and sand with course store text.
 * Install Sports Design: the same theme in navy, blue and orange with sports store text and the sports products featured.
 * Install Blocks Design: block pages in the default theme. Its text and colours follow the installed data.
+* Install Elementor Design: editable Elementor pages on Hello Elementor. Its text, images and colours follow the installed data.
 
 Each design offers the optional site title change, using a tagline that matches the design, and has its own Remove button.
 
@@ -55,7 +56,31 @@ A second store design, Install Blocks Design, keeps the default WordPress theme 
 
 Product pages use Cart's own product template. This design needs the sample data, because the pages are built from the generated products, and the same optional site title change is offered. Only one design can be installed at a time. Remove Blocks Design restores the previous settings and deletes the pages, menu and header customization. Remove Sample Data also removes this design.
 
+= Elementor design =
+
+Install and activate the free Elementor plugin, and install the Hello Elementor theme. Generate course or sports data, then click Install Elementor Design. The plugin switches to Hello Elementor and creates editable Elementor Home, Shop, category, product checkout, Cart, Checkout, My Account and Confirmation pages. The Shop page uses Cart's native product catalog when the shopping cart feature is available, so eligible products can be added to the cart and purchased through the assigned Cart and Checkout pages. Subscription products keep their own checkout. Pages use PublishPress Cart's native Elementor widgets when available; the Receipt widget requires a Cart version that includes it. Older versions retain shortcode fallbacks. Existing assigned pages are preserved; the design assigns its own pages and restores the previous assignments when removed. The Hello header gets a Shop menu with category, Cart and account links. Elementor Pro is not required. Older Cart versions without the shopping cart feature retain the direct product checkout flow.
+
+The design uses the selected sample data, so Remove Sample Data also removes the Elementor pages and restores the previous theme, front page, site title and tagline, Cart page assignments, shopping cart setting, and Hello menu assignment. Remove Elementor Design keeps the product data. Existing non-sample pages and menus are not overwritten. Only one design can be installed at a time.
+
 == Changelog ==
+
+= 0.8.3 =
+* Restore the full width of product checkout pages under Hello Elementor.
+* Use native PublishPress Cart Elementor widgets for generated checkout, shop, cart and account layouts, with safe fallbacks on older Cart versions.
+* Convert matching shortcode widgets on an existing generated Elementor store without changing other widgets.
+
+= 0.8.2 =
+* Stack the Elementor product details and checkout cards before medium-width screens make the details unreadable.
+* Design and assign the current Cart Shop, Cart, Checkout, My Account and Confirmation pages in Elementor. Preserve and restore existing page assignments.
+* Use Cart's native Shop catalog for add-to-cart products and keep subscription product checkout links.
+
+= 0.8.1 =
+* Keep the Elementor store design legible when another Elementor site kit defines global fonts, buttons and backgrounds.
+* Show generated product checkout URLs and receipts with editable Elementor layouts on Hello Elementor. Style the generated account page when it belongs to the sample-data plugin.
+
+= 0.8.0 =
+* Add an Elementor design on Hello Elementor with editable Home, Shop and category pages, responsive layouts, product images and checkout form.
+* Restore the previous Hello menu assignment when removing the design.
 
 = 0.7.0 =
 * Separate buttons for each data set (Generate Course Data, Generate Sports Data) and each design (Store, Sports, Blocks). The Sports design can be used with either data set.
